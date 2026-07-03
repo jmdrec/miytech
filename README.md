@@ -7,7 +7,8 @@ Built with [Next.js](https://nextjs.org) (App Router), TypeScript, Tailwind CSS 
 
 - Courses: Full Stack (MERN & Java Spring Boot), Data Science, Data Science + AI, Agentic AI & Gen AI, AI/ML, Data Analytics, AWS DevOps, Azure Cloud, SAP and System Design.
 - Transparent two-track internships page (free learning-based + optional premium tracks).
-- Built-in miytech assistant chatbot and WhatsApp quick-contact.
+- Built-in miytech assistant chatbot.
+- Student login page at `/login` (institute-issued credentials).
 - SEO-ready with structured data (JSON-LD), sitemap and robots.
 
 ## Getting Started
