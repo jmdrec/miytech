@@ -12,29 +12,59 @@ const slides = [
     subtitle: 'From Agentic AI & Gen AI to Full Stack Development, DevOps, and System Design — get industry-ready with hands-on training.',
     cta: 'Explore Courses',
     ctaSecondary: 'Book Free Demo',
-    gradient: 'from-blue-600/30 via-purple-600/20 to-cyan-600/30',
+    ctaHref: '/courses',
+    ctaSecondaryHref: '/contact',
+    gradient: 'from-blue-600/30 via-sky-600/20 to-cyan-600/30',
     highlight: 'AI-First',
     image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=70',
   },
   {
     id: 2,
     title: 'Build Engineering Skills that AI Can\'t Replace',
-    subtitle: 'Real fundamentals while learning how to leverage AI to code better, faster and smarter. 100% Job-ready training.',
+    subtitle: 'Real fundamentals while learning how to leverage AI to code better, faster and smarter. 100% job-ready training.',
     cta: 'Explore Courses',
     ctaSecondary: 'Contact Us',
-    gradient: 'from-purple-600/30 via-blue-600/20 to-pink-600/30',
-    highlight: '90% Placement',
+    ctaHref: '/courses',
+    ctaSecondaryHref: '/contact',
+    gradient: 'from-sky-600/30 via-blue-600/20 to-cyan-600/30',
+    highlight: '100% Placement Assistance',
     image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=70',
   },
   {
     id: 3,
     title: 'Real-Time Software Training Institute',
-    subtitle: 'Join the Best Software Training Institute & Upgrade Your Skills! Expert trainers, hands-on projects, placement assistance.',
+    subtitle: 'Join the best software training institute and upgrade your skills! Expert trainers, hands-on projects, and placement assistance.',
     cta: 'View All Courses',
-    ctaSecondary: 'WhatsApp Us',
+    ctaSecondary: 'Contact Us',
+    ctaHref: '/courses',
+    ctaSecondaryHref: '/contact',
     gradient: 'from-cyan-600/30 via-blue-600/20 to-sky-600/30',
     highlight: '50+ Placed',
     image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&q=70',
+  },
+  {
+    id: 4,
+    title: 'Break the "No Experience — No Job" Cycle',
+    subtitle: 'Class to Career internship at miytech — real projects, mentorship, and a clear path into tech. Any degree eligible.',
+    cta: 'Explore Internships',
+    ctaSecondary: 'Contact Us',
+    ctaHref: '/internships',
+    ctaSecondaryHref: '/contact',
+    gradient: 'from-emerald-600/25 via-blue-600/20 to-cyan-600/30',
+    highlight: 'Internships',
+    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=70',
+  },
+  {
+    id: 5,
+    title: 'World-Class Tech Training, Right Here in Nandyal',
+    subtitle: 'Full Stack, Data Science, Agentic AI & DevOps — the same quality metros offer, with real projects and mentor-led batches in your hometown.',
+    cta: 'View All Courses',
+    ctaSecondary: 'Book Free Demo',
+    ctaHref: '/courses',
+    ctaSecondaryHref: '/contact',
+    gradient: 'from-indigo-600/25 via-blue-600/20 to-cyan-600/30',
+    highlight: 'Nandyal Advantage',
+    image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&q=70',
   },
 ];
 
@@ -105,14 +135,14 @@ export default function Hero() {
 
               <div className="flex flex-wrap gap-3">
                 <Link
-                  href="/courses"
+                  href={slides[currentSlide].ctaHref}
                   className="group px-5 py-2.5 bg-gradient-primary text-white rounded-lg font-semibold text-xs hover:opacity-90 transition-all shadow-xl flex items-center gap-1.5"
                 >
                   {slides[currentSlide].cta}
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
                 <Link
-                  href="/contact"
+                  href={slides[currentSlide].ctaSecondaryHref}
                   className="group px-5 py-2.5 bg-white/20 backdrop-blur text-white rounded-lg font-semibold text-xs hover:bg-white/30 transition-all flex items-center gap-1.5"
                 >
                   <Play className="w-3 h-3" />
