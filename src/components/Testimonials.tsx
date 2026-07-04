@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Star, Quote, Linkedin } from 'lucide-react';
 import { testimonials } from '@/lib/data/testimonials';
@@ -91,14 +90,6 @@ export default function Testimonials() {
 
                   {/* Author */}
                   <div className="flex flex-col items-center">
-                    <div className="relative w-20 h-20 rounded-full overflow-hidden border border-border/50 mb-3">
-                      <Image
-                        src={testimonials[current].image}
-                        alt={testimonials[current].name}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
                     <div className="font-semibold text-foreground text-lg">
                       {testimonials[current].name}
                     </div>
