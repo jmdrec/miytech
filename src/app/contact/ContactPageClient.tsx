@@ -25,6 +25,8 @@ export default function ContactPageClient() {
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
@@ -47,10 +49,37 @@ export default function ContactPageClient() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (validate()) {
+    if (!validate()) return;
+
+    setSubmitting(true);
+    setSubmitError('');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formState),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setSubmitError(
+          data.error ||
+            'Unable to send your enquiry. Please try again or contact us directly.'
+        );
+        return;
+      }
+
       setSubmitted(true);
+    } catch {
+      setSubmitError(
+        `Unable to send your enquiry. Please email ${instituteInfo.contact.email} or call ${instituteInfo.contact.phone}.`
+      );
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -298,11 +327,16 @@ export default function ContactPageClient() {
 
                 <button
                   type="submit"
-                  className="w-full py-4 bg-gradient-primary text-white rounded-xl font-semibold text-base hover:opacity-90 transition-opacity shadow-lg shadow-primary/20 flex items-center justify-center gap-2"
+                  disabled={submitting}
+                  className="w-full py-4 bg-gradient-primary text-white rounded-xl font-semibold text-base hover:opacity-90 transition-opacity shadow-lg shadow-primary/20 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <Send className="w-4 h-4" />
-                  Submit Enquiry
+                  {submitting ? 'Sending...' : 'Submit Enquiry'}
                 </button>
+
+                {submitError && (
+                  <p className="text-sm text-red-400 text-center">{submitError}</p>
+                )}
 
                 <p className="text-xs text-center text-muted">
                   By submitting, you agree to receive communications from miytech.
