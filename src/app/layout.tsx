@@ -5,6 +5,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ChatBot from "@/components/ChatBot";
 import CursorEffect from "@/components/CursorEffect";
+import ScrollExperience from "@/components/ScrollExperience";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -210,6 +211,7 @@ export default function RootLayout({
         <LocalBusinessJsonLd />
         <CourseJsonLd />
         <CursorEffect />
+        <ScrollExperience />
         <Navigation />
         <main>{children}</main>
         <Footer />

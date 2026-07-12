@@ -4,6 +4,16 @@ import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Star, Quote, Linkedin } from 'lucide-react';
 import { testimonials } from '@/lib/data/testimonials';
+import SectionHeading from '@/components/ui/SectionHeading';
+
+function initials(name: string) {
+  return name
+    .split(' ')
+    .slice(0, 2)
+    .map((n) => n[0])
+    .join('')
+    .toUpperCase();
+}
 
 export default function Testimonials() {
   const [current, setCurrent] = useState(0);
@@ -16,48 +26,40 @@ export default function Testimonials() {
 
   const prev = () => {
     setDirection(-1);
-    setCurrent(
-      (prev) => (prev - 1 + testimonials.length) % testimonials.length
-    );
+    setCurrent((prev) => (prev - 1 + testimonials.length) % testimonials.length);
   };
 
   useEffect(() => {
-    const timer = setInterval(next, 5000);
+    const timer = setInterval(next, 6000);
     return () => clearInterval(timer);
   }, [next]);
 
   const variants = {
-    enter: (d: number) => ({ x: d > 0 ? 200 : -200, opacity: 0 }),
+    enter: (d: number) => ({ x: d > 0 ? 120 : -120, opacity: 0 }),
     center: { x: 0, opacity: 1 },
-    exit: (d: number) => ({ x: d > 0 ? -200 : 200, opacity: 0 }),
+    exit: (d: number) => ({ x: d > 0 ? -120 : 120, opacity: 0 }),
   };
 
+  const t = testimonials[current];
+
   return (
-    <section className="py-20 lg:py-28 bg-background relative overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-secondary/3 rounded-full blur-3xl" />
+    <section className="surface-base section-y relative overflow-hidden">
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary/[0.04] blur-3xl" />
 
-      <div className="container mx-auto px-4 relative z-10">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <span className="inline-block px-4 py-1.5 rounded-full glass text-xs font-medium text-secondary mb-4 uppercase tracking-wider">
-            Testimonials
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            What Our <span className="gradient-text">Students Say</span>
-          </h2>
-          <p className="text-muted text-lg max-w-xl mx-auto">
-            Real stories from real students who transformed their careers with miytech.
-          </p>
-        </motion.div>
+      <div className="container-px relative z-10">
+        <SectionHeading
+          eyebrow="Testimonials"
+          title={
+            <>
+              What Our <span className="gradient-text">Students Say</span>
+            </>
+          }
+          description="Real stories from real students who transformed their careers with miytech."
+          className="mb-16"
+        />
 
-        {/* Slider */}
-        <div className="max-w-4xl mx-auto">
-          <div className="relative min-h-[280px]">
+        <div className="mx-auto max-w-4xl">
+          <div className="relative min-h-[320px]">
             <AnimatePresence custom={direction} mode="wait">
               <motion.div
                 key={current}
@@ -66,63 +68,52 @@ export default function Testimonials() {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                transition={{ duration: 0.4, ease: 'easeInOut' }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 className="absolute inset-0"
               >
-                <div className="glass rounded-2xl p-8 md:p-12 text-center">
-                  <Quote className="w-10 h-10 text-primary/30 mx-auto mb-6" />
+                <div className="card-premium p-10 text-center md:p-14">
+                  <Quote className="mx-auto mb-8 h-11 w-11 text-primary/30" />
 
-                  <p className="text-lg md:text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
-                    &quot;{testimonials[current].content}&quot;
+                  <p className="mx-auto mb-8 max-w-3xl text-xl leading-relaxed text-slate-200 md:text-2xl">
+                    &ldquo;{t.content}&rdquo;
                   </p>
 
-                  {/* Rating */}
-                  <div className="flex justify-center gap-1 mb-4">
-                    {Array.from({ length: testimonials[current].rating }).map(
-                      (_, i) => (
-                        <Star
-                          key={i}
-                          className="w-4 h-4 fill-amber-400 text-amber-400"
-                        />
-                      )
-                    )}
+                  <div className="mb-6 flex justify-center gap-1">
+                    {Array.from({ length: t.rating }).map((_, i) => (
+                      <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
+                    ))}
                   </div>
 
-                  {/* Author */}
                   <div className="flex flex-col items-center">
-                    <div className="font-semibold text-foreground text-lg">
-                      {testimonials[current].name}
+                    <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-primary text-lg font-bold text-white">
+                      {initials(t.name)}
                     </div>
-                    <div className="text-sm text-muted">{testimonials[current].role}</div>
-                    <div className="text-sm text-primary mt-1">
-                      Joined: {testimonials[current].joinedCompany}
-                    </div>
+                    <div className="text-lg font-semibold text-foreground">{t.name}</div>
+                    <div className="text-sm text-muted">{t.role}</div>
+                    <div className="mt-1 text-sm text-primary">Joined: {t.joinedCompany}</div>
                     <a
-                      href={testimonials[current].linkedin}
+                      href={t.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 mt-2"
+                      className="mt-3 inline-flex items-center gap-1.5 text-xs text-blue-400 transition-colors hover:text-blue-300"
                     >
-                      <Linkedin className="w-3.5 h-3.5" />
+                      <Linkedin className="h-3.5 w-3.5" />
                       LinkedIn Profile
                     </a>
-                    <div className="text-xs text-muted mt-1">
-                      {testimonials[current].course} Graduate
-                    </div>
+                    <div className="mt-1 text-xs text-muted">{t.course} Graduate</div>
                   </div>
                 </div>
               </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* Controls */}
-          <div className="flex items-center justify-center gap-4 mt-8">
+          <div className="mt-10 flex items-center justify-center gap-4">
             <button
               onClick={prev}
-              className="w-10 h-10 rounded-full border border-border/50 flex items-center justify-center text-muted hover:text-foreground hover:border-primary/50 transition-all"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line-strong)] text-muted transition-all hover:border-primary/50 hover:text-foreground"
               aria-label="Previous testimonial"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="h-5 w-5" />
             </button>
 
             <div className="flex gap-2">
@@ -134,9 +125,7 @@ export default function Testimonials() {
                     setCurrent(index);
                   }}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
-                    index === current
-                      ? 'w-8 bg-primary'
-                      : 'w-2 bg-white/20 hover:bg-white/40'
+                    index === current ? 'w-8 bg-primary' : 'w-2 bg-white/20 hover:bg-white/40'
                   }`}
                   aria-label={`Go to testimonial ${index + 1}`}
                 />
@@ -145,10 +134,10 @@ export default function Testimonials() {
 
             <button
               onClick={next}
-              className="w-10 h-10 rounded-full border border-border/50 flex items-center justify-center text-muted hover:text-foreground hover:border-primary/50 transition-all"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line-strong)] text-muted transition-all hover:border-primary/50 hover:text-foreground"
               aria-label="Next testimonial"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="h-5 w-5" />
             </button>
           </div>
         </div>

@@ -58,12 +58,12 @@ export default function Navigation() {
         transition={{ duration: 0.5, ease: 'easeOut' }}
         className={`sticky top-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'bg-background/95 backdrop-blur-xl shadow-lg shadow-black/20 border-b border-border/50'
-            : 'bg-card/80 backdrop-blur-sm'
+            ? 'bg-[var(--surface-0)]/90 backdrop-blur-xl shadow-lg shadow-black/20 border-b border-[var(--line)]'
+            : 'bg-transparent backdrop-blur-sm border-b border-transparent'
         }`}
       >
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-[88px]">
+        <div className="container-px">
+          <div className={`flex items-center justify-between transition-all duration-300 ${isScrolled ? 'h-[76px]' : 'h-[88px]'}`}>
             {/* Logo */}
             <Link href="/" className="group">
               <BrandLogo markSize={44} className="group-hover:opacity-90 transition-opacity" textClassName="text-xl" />
@@ -203,9 +203,9 @@ export default function Navigation() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3 }}
-              className="lg:hidden bg-card border-t border-border overflow-hidden"
+              className="lg:hidden bg-[var(--surface-1)] border-t border-[var(--line)] overflow-hidden"
             >
-              <div className="container mx-auto px-4 py-6 space-y-1 max-h-[80vh] overflow-y-auto">
+              <div className="container-px py-6 space-y-1 max-h-[80vh] overflow-y-auto">
                 <Link
                   href="/"
                   className="block py-3 px-4 text-foreground hover:text-primary hover:bg-white/5 rounded-lg transition-all font-medium"

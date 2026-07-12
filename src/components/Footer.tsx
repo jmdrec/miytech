@@ -42,9 +42,9 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-950 border-t border-border/30">
+    <footer className="bg-[var(--surface-0)] border-t border-[var(--line)]">
       {/* Main Footer */}
-      <div className="container mx-auto px-4 py-16">
+      <div className="container-px py-16 lg:py-20">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
@@ -63,10 +63,10 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-muted hover:text-primary hover:bg-primary/10 transition-all"
+                  className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-muted hover:text-primary hover:bg-primary/10 hover:-translate-y-0.5 transition-all"
                   aria-label={social.name}
                 >
-                  <social.icon className="w-6 h-6" />
+                  <social.icon className="w-5 h-5" />
                 </a>
               ))}
             </div>
@@ -150,8 +150,8 @@ export default function Footer() {
 
         {/* Google Map Embed */}
         {instituteInfo.mapEmbedUrl && (
-          <div className="mt-16 border-t border-border/30 pt-16">
-            <div className="container mx-auto px-4">
+          <div className="mt-16 border-t border-[var(--line)] pt-16">
+            <div>
               <h3 className="font-semibold text-foreground mb-6 text-sm uppercase tracking-wider">Find Us</h3>
               <div className="rounded-2xl overflow-hidden border border-border/50 h-64 lg:h-80">
                 <iframe
@@ -172,8 +172,8 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-border/20">
-        <div className="container mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <div className="border-t border-[var(--line)]">
+        <div className="container-px py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
           <p>&copy; {new Date().getFullYear()} miytech. All rights reserved.</p>
           <div className="flex gap-6">
             <Link href="/privacy" className="hover:text-primary transition-colors">
