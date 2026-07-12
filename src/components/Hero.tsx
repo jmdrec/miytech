@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Play, ChevronLeft, ChevronRight, Star } from 'lucide-react';
-import Button from '@/components/ui/Button';
+import Link from 'next/link';
 
 const slides = [
   {
@@ -34,7 +34,7 @@ const slides = [
     id: 3,
     title: 'Real-Time Software Training Institute',
     subtitle:
-      'Join Nandyal’s modern software institute and upgrade your skills with expert trainers, hands-on projects, and dedicated placement support.',
+      "Join Nandyal\u2019s modern software institute and upgrade your skills with expert trainers, hands-on projects, and dedicated placement support.",
     cta: 'View All Courses',
     ctaSecondary: 'Contact Us',
     ctaHref: '/courses',
@@ -44,7 +44,7 @@ const slides = [
   },
   {
     id: 4,
-    title: 'Break the “No Experience — No Job” Cycle',
+    title: 'Break the "No Experience — No Job" Cycle',
     subtitle:
       'Class-to-Career internships at miytech — real projects, mentorship, and a clear path into tech. Any degree eligible.',
     cta: 'Explore Internships',
@@ -69,10 +69,10 @@ const slides = [
 ];
 
 const trustStats = [
-  { value: '50+', label: 'Students Placed' },
-  { value: '11+', label: 'Tech Courses' },
-  { value: '15+', label: 'Hiring Partners' },
-  { value: '4.9', label: 'Student Rating' },
+  { value: '50+', label: 'Placed' },
+  { value: '11+', label: 'Courses' },
+  { value: '15+', label: 'Partners' },
+  { value: '4.9', label: 'Rating', star: true },
 ];
 
 export default function Hero() {
@@ -87,22 +87,22 @@ export default function Hero() {
   };
 
   useEffect(() => {
-    const timer = setInterval(nextSlide, 6500);
+    const timer = setInterval(nextSlide, 6000);
     return () => clearInterval(timer);
   }, [nextSlide]);
 
   const slide = slides[currentSlide];
 
   return (
-    <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-[var(--surface-0)]">
+    <section className="relative flex min-h-[78vh] items-center overflow-hidden bg-[var(--surface-0)]">
       {/* Background image */}
       <AnimatePresence mode="wait">
         <motion.div
           key={currentSlide}
-          initial={{ opacity: 0, scale: 1.04 }}
+          initial={{ opacity: 0, scale: 1.03 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="absolute inset-0"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -114,68 +114,66 @@ export default function Hero() {
         </motion.div>
       </AnimatePresence>
 
-      {/* Scrims for legibility + brand tint */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[var(--surface-0)] via-[var(--surface-0)]/85 to-[var(--surface-0)]/40" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface-0)] via-transparent to-[var(--surface-0)]/60" />
-      <div className="pointer-events-none absolute -left-40 top-1/3 h-[520px] w-[520px] rounded-full bg-primary/20 blur-[140px]" />
+      {/* Scrims */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[var(--surface-0)] via-[var(--surface-0)]/80 to-[var(--surface-0)]/30" />
+      <div className="absolute inset-0 bg-[var(--surface-0)]/50" />
+      <div className="pointer-events-none absolute -left-32 top-1/3 h-[420px] w-[420px] rounded-full bg-primary/15 blur-[120px]" />
 
-      <div className="container-px relative z-10 py-28">
-        <div className="max-w-3xl">
+      <div className="container-px relative z-10 py-20">
+        <div className="max-w-2xl">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentSlide}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span className="eyebrow mb-6">
+              {/* Badge */}
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-cyan-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 {slide.highlight}
               </span>
 
-              <h1 className="display-1 mt-6 text-white">{slide.title}</h1>
+              <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-white drop-shadow-lg sm:text-4xl lg:text-5xl">
+                {slide.title}
+              </h1>
 
-              <p className="body-lg mt-6 max-w-2xl text-slate-300">
+              <p className="mt-4 text-sm leading-relaxed text-gray-300 sm:text-base max-w-xl">
                 {slide.subtitle}
               </p>
 
-              <div className="mt-9 flex flex-wrap gap-4">
-                <Button href={slide.ctaHref} size="lg" className="group">
-                  {slide.cta}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
-                <Button
-                  href={slide.ctaSecondaryHref}
-                  variant="secondary"
-                  size="lg"
-                  className="group"
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link
+                  href={slide.ctaHref}
+                  className="group inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-6 py-3 text-sm font-semibold text-white shadow-xl shadow-primary/25 transition-all hover:opacity-90 hover:-translate-y-0.5"
                 >
-                  <Play className="h-4 w-4" />
+                  {slide.cta}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+                <Link
+                  href={slide.ctaSecondaryHref}
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20 hover:-translate-y-0.5"
+                >
+                  <Play className="h-3.5 w-3.5" />
                   {slide.ctaSecondary}
-                </Button>
+                </Link>
               </div>
             </motion.div>
           </AnimatePresence>
 
           {/* Trust strip */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="mt-14 grid max-w-2xl grid-cols-2 gap-6 border-t border-white/10 pt-8 sm:grid-cols-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5, duration: 0.5 }}
+            className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/10 pt-6"
           >
             {trustStats.map((stat) => (
-              <div key={stat.label}>
-                <div className="flex items-center gap-1 text-2xl font-extrabold text-white">
-                  {stat.label === 'Student Rating' && (
-                    <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-                  )}
-                  {stat.value}
-                </div>
-                <div className="mt-1 text-xs uppercase tracking-wider text-slate-400">
-                  {stat.label}
-                </div>
+              <div key={stat.label} className="flex items-center gap-1.5">
+                {stat.star && <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />}
+                <span className="text-lg font-extrabold text-white">{stat.value}</span>
+                <span className="text-xs text-slate-400">{stat.label}</span>
               </div>
             ))}
           </motion.div>
@@ -183,37 +181,34 @@ export default function Hero() {
       </div>
 
       {/* Slider controls */}
-      <div className="absolute bottom-8 left-0 right-0 z-20">
+      <div className="absolute bottom-6 left-0 right-0 z-20">
         <div className="container-px flex items-center justify-between">
-          <div className="flex gap-2">
+          <div className="flex gap-1.5">
             {slides.map((_, index) => (
               <button
                 key={index}
                 onClick={() => setCurrentSlide(index)}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  index === currentSlide
-                    ? 'w-8 bg-primary'
-                    : 'w-2 bg-white/30 hover:bg-white/60'
+                  index === currentSlide ? 'w-6 bg-primary' : 'w-2 bg-white/30 hover:bg-white/60'
                 }`}
                 aria-label={`Go to slide ${index + 1}`}
               />
             ))}
           </div>
-
           <div className="flex gap-2">
             <button
               onClick={prevSlide}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white backdrop-blur-sm transition-colors hover:border-white/40 hover:bg-white/10"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white backdrop-blur-sm transition-colors hover:bg-white/10"
               aria-label="Previous slide"
             >
-              <ChevronLeft className="h-5 w-5" />
+              <ChevronLeft className="h-4 w-4" />
             </button>
             <button
               onClick={nextSlide}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white backdrop-blur-sm transition-colors hover:border-white/40 hover:bg-white/10"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white backdrop-blur-sm transition-colors hover:bg-white/10"
               aria-label="Next slide"
             >
-              <ChevronRight className="h-5 w-5" />
+              <ChevronRight className="h-4 w-4" />
             </button>
           </div>
         </div>

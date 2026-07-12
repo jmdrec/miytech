@@ -77,9 +77,20 @@ export default function NandyalAdvantage() {
               Nandyal — with the same curriculum, tools, and placement support that
               top-tier institutes offer.
             </p>
+
+            {/* Campus image */}
+            <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--line)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=75"
+                alt="miytech training session"
+                className="h-56 w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+              />
+            </div>
+
             <Link
               href="/about"
-              className="link-underline mt-8 inline-flex items-center gap-2 font-semibold text-primary"
+              className="link-underline mt-6 inline-flex items-center gap-2 font-semibold text-primary"
             >
               Learn more about us <ArrowRight className="h-4 w-4" />
             </Link>

@@ -34,12 +34,6 @@ export default function Testimonials() {
     return () => clearInterval(timer);
   }, [next]);
 
-  const variants = {
-    enter: (d: number) => ({ x: d > 0 ? 120 : -120, opacity: 0 }),
-    center: { x: 0, opacity: 1 },
-    exit: (d: number) => ({ x: d > 0 ? -120 : 120, opacity: 0 }),
-  };
-
   const t = testimonials[current];
 
   return (
@@ -49,68 +43,63 @@ export default function Testimonials() {
       <div className="container-px relative z-10">
         <SectionHeading
           eyebrow="Testimonials"
-          title={
-            <>
-              What Our <span className="gradient-text">Students Say</span>
-            </>
-          }
+          title={<>What Our <span className="gradient-text">Students Say</span></>}
           description="Real stories from real students who transformed their careers with miytech."
-          className="mb-16"
+          className="mb-14"
         />
 
-        <div className="mx-auto max-w-4xl">
-          <div className="relative min-h-[320px]">
-            <AnimatePresence custom={direction} mode="wait">
+        <div className="mx-auto max-w-3xl">
+          {/* Slide container — overflow:hidden clip on x axis only */}
+          <div className="overflow-hidden rounded-[var(--radius-2xl)]">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={current}
-                custom={direction}
-                variants={variants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute inset-0"
+                initial={{ x: direction > 0 ? 200 : -200, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: direction > 0 ? -200 : 200, opacity: 0 }}
+                transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
               >
-                <div className="card-premium p-10 text-center md:p-14">
-                  <Quote className="mx-auto mb-8 h-11 w-11 text-primary/30" />
+                <div className="card-premium rounded-[var(--radius-2xl)] p-8 text-center md:p-12">
+                  <Quote className="mx-auto mb-6 h-10 w-10 text-primary/30" />
 
-                  <p className="mx-auto mb-8 max-w-3xl text-xl leading-relaxed text-slate-200 md:text-2xl">
+                  <p className="mx-auto mb-7 max-w-2xl text-lg leading-relaxed text-slate-200 md:text-xl">
                     &ldquo;{t.content}&rdquo;
                   </p>
 
-                  <div className="mb-6 flex justify-center gap-1">
+                  <div className="mb-5 flex justify-center gap-1">
                     {Array.from({ length: t.rating }).map((_, i) => (
-                      <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
+                      <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
                     ))}
                   </div>
 
-                  <div className="flex flex-col items-center">
-                    <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-primary text-lg font-bold text-white">
+                  <div className="flex flex-col items-center gap-1">
+                    <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-primary text-base font-bold text-white">
                       {initials(t.name)}
                     </div>
-                    <div className="text-lg font-semibold text-foreground">{t.name}</div>
+                    <div className="text-base font-semibold text-foreground">{t.name}</div>
                     <div className="text-sm text-muted">{t.role}</div>
-                    <div className="mt-1 text-sm text-primary">Joined: {t.joinedCompany}</div>
+                    <div className="text-sm text-primary">Joined: {t.joinedCompany}</div>
                     <a
                       href={t.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-1.5 text-xs text-blue-400 transition-colors hover:text-blue-300"
+                      className="mt-2 inline-flex items-center gap-1.5 text-xs text-blue-400 transition-colors hover:text-blue-300"
                     >
                       <Linkedin className="h-3.5 w-3.5" />
                       LinkedIn Profile
                     </a>
-                    <div className="mt-1 text-xs text-muted">{t.course} Graduate</div>
+                    <div className="text-xs text-muted">{t.course} Graduate</div>
                   </div>
                 </div>
               </motion.div>
             </AnimatePresence>
           </div>
 
-          <div className="mt-10 flex items-center justify-center gap-4">
+          {/* Controls */}
+          <div className="mt-8 flex items-center justify-center gap-4">
             <button
               onClick={prev}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line-strong)] text-muted transition-all hover:border-primary/50 hover:text-foreground"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line-strong)] text-muted transition-all hover:border-primary/50 hover:text-foreground"
               aria-label="Previous testimonial"
             >
               <ChevronLeft className="h-5 w-5" />
@@ -134,7 +123,7 @@ export default function Testimonials() {
 
             <button
               onClick={next}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line-strong)] text-muted transition-all hover:border-primary/50 hover:text-foreground"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line-strong)] text-muted transition-all hover:border-primary/50 hover:text-foreground"
               aria-label="Next testimonial"
             >
               <ChevronRight className="h-5 w-5" />

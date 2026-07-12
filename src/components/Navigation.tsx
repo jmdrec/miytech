@@ -156,6 +156,13 @@ export default function Navigation() {
               </Link>
 
               <Link
+                href="/training"
+                className="px-4 py-2 text-foreground hover:text-primary transition-colors font-medium text-sm rounded-lg hover:bg-white/5"
+              >
+                Training
+              </Link>
+
+              <Link
                 href="/blog"
                 className="px-4 py-2 text-foreground hover:text-primary transition-colors font-medium text-sm rounded-lg hover:bg-white/5"
               >
@@ -245,6 +252,14 @@ export default function Navigation() {
                   onClick={() => setIsOpen(false)}
                 >
                   Internships
+                </Link>
+
+                <Link
+                  href="/training"
+                  className="block py-3 px-4 text-foreground hover:text-primary hover:bg-white/5 rounded-lg transition-all font-medium"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Training
                 </Link>
 
                 <Link
