@@ -146,19 +146,11 @@ const technologies = [
   { name: 'GitHub', cat: 'DevOps' },
 ];
 
-/* YouTube career-guidance video IDs — update these with actual videos you prefer */
-const ytVideos = [
-  {
-    id: 'rfscVS0vtbw',  /* CS50 Intro — replace with preferred career video */
-    title: 'Best Career Path in Tech — Roadmap for 2025',
-    channel: 'Career Guidance',
-  },
-  {
-    id: 'M-uhMtbhPio',  /* replace with preferred career video */
-    title: 'How to Get a High-Paying IT Job — Complete Guide',
-    channel: 'Tech Career India',
-  },
-];
+const careerVideo = {
+  id: 'dHo-OoEvd64',
+  title: 'Best Career Path in Tech — Full Roadmap',
+  channel: 'Career Guidance',
+};
 
 /* ── FAQ data ─────────────────────────────────────────────── */
 const faqs = [
@@ -349,51 +341,54 @@ export default function TrainingPageClient() {
             </p>
           </Reveal>
 
-          <div className="grid gap-6 lg:grid-cols-5">
-            {/* Phase 1 */}
-            <div className="lg:col-span-3">
-              <div className="mb-3 flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-primary text-sm font-black text-white">
-                  1
-                </div>
-                <div>
-                  <h3 className="font-bold text-foreground">Prep &amp; Learning</h3>
-                  <p className="text-xs text-muted">16 Weeks Total</p>
-                </div>
-              </div>
-              <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface-2)]">
-                <div className="grid grid-cols-2 border-b border-[var(--line)] bg-[var(--surface-3)] px-5 py-3 text-xs font-bold uppercase tracking-widest text-muted">
-                  <span>Topic</span>
-                  <span className="text-right">Duration</span>
-                </div>
-                {prepLearning.map((row, i) => (
-                  <div
-                    key={row.topic}
-                    className={`grid grid-cols-2 items-center px-5 py-3 text-sm ${
-                      i % 2 === 0 ? '' : 'bg-white/[0.02]'
-                    } border-b border-[var(--line)] last:border-0`}
-                  >
-                    <div className="flex items-center gap-2.5 text-slate-200">
-                      <span className="w-6 flex-shrink-0 text-center text-base">{row.icon}</span>
-                      {row.topic}
-                    </div>
-                    <div className="text-right font-semibold text-primary">{row.duration}</div>
-                  </div>
-                ))}
-                <div className="flex items-center justify-between bg-primary/10 px-5 py-3">
-                  <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                    Total Duration (Prep &amp; Learning)
-                  </span>
-                  <span className="font-extrabold text-white">16 Weeks</span>
-                </div>
-              </div>
-            </div>
+          {/* Two-column: curriculum tables left, visual right */}
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
 
-            {/* Phase 2 + images */}
-            <div className="flex flex-col gap-6 lg:col-span-2">
+            {/* LEFT — Phase tables */}
+            <div className="flex flex-col gap-6">
+              {/* Phase 1 */}
               <div>
                 <div className="mb-3 flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--surface-3)] border border-violet-500/40 text-sm font-black text-violet-400">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-primary text-sm font-black text-white">
+                    1
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-foreground">Prep &amp; Learning</h3>
+                    <p className="text-xs text-muted">16 Weeks Total</p>
+                  </div>
+                </div>
+                <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface-2)]">
+                  <div className="grid grid-cols-2 border-b border-[var(--line)] bg-[var(--surface-3)] px-5 py-3 text-xs font-bold uppercase tracking-widest text-muted">
+                    <span>Topic</span>
+                    <span className="text-right">Duration</span>
+                  </div>
+                  {prepLearning.map((row, i) => (
+                    <div
+                      key={row.topic}
+                      className={`grid grid-cols-2 items-center px-5 py-3 text-sm ${
+                        i % 2 === 0 ? '' : 'bg-white/[0.02]'
+                      } border-b border-[var(--line)] last:border-0`}
+                    >
+                      <div className="flex items-center gap-2.5 text-slate-200">
+                        <span className="w-6 flex-shrink-0 text-center text-base">{row.icon}</span>
+                        {row.topic}
+                      </div>
+                      <div className="text-right font-semibold text-primary">{row.duration}</div>
+                    </div>
+                  ))}
+                  <div className="flex items-center justify-between bg-primary/10 px-5 py-3">
+                    <span className="text-xs font-bold uppercase tracking-wider text-primary">
+                      Total (Prep &amp; Learning)
+                    </span>
+                    <span className="font-extrabold text-white">16 Weeks</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Phase 2 */}
+              <div>
+                <div className="mb-3 flex items-center gap-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full border border-violet-500/40 bg-[var(--surface-3)] text-sm font-black text-violet-400">
                     2
                   </div>
                   <div>
@@ -424,20 +419,21 @@ export default function TrainingPageClient() {
                   </div>
                 </div>
               </div>
-
-              {/* Brochure images */}
-              <div className="grid grid-cols-1 gap-4">
-                <div className="overflow-hidden rounded-2xl border border-[var(--line)]">
-                  <Image
-                    src="/training-brochure-mern.png"
-                    alt="MERN Stack with AI — course details"
-                    width={600}
-                    height={450}
-                    className="w-full object-contain"
-                  />
-                </div>
-              </div>
             </div>
+
+            {/* RIGHT — curriculum visual */}
+            <Reveal delay={0.15} className="flex items-center justify-center">
+              <div className="overflow-hidden rounded-2xl border border-[var(--line)] shadow-[var(--shadow-card)]">
+                <Image
+                  src="/training-curriculum-visual.png"
+                  alt="Full Stack MERN with AI — curriculum breakdown"
+                  width={720}
+                  height={960}
+                  className="w-full object-contain"
+                  priority
+                />
+              </div>
+            </Reveal>
           </div>
 
           {/* Total journey badge */}
@@ -453,52 +449,60 @@ export default function TrainingPageClient() {
         </div>
       </section>
 
-      {/* ── Brochure Visual Showcase ───────────────────────── */}
+      {/* ── LPA Infographic ────────────────────────────────── */}
       <section className="surface-base section-y">
         <div className="container-px">
-          <Reveal className="mx-auto max-w-2xl text-center mb-12">
-            <span className="eyebrow mb-5">Program Brochures</span>
-            <h2 className="heading-2 mt-5">
-              Detailed{' '}
-              <span className="gradient-text">Program Overview</span>
-            </h2>
-          </Reveal>
-          <div className="grid gap-6 md:grid-cols-2">
-            <Reveal delay={0.1}>
-              <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface-2)]">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+            {/* Left — LPA image */}
+            <Reveal>
+              <div className="overflow-hidden rounded-2xl border border-[var(--line)] shadow-[var(--shadow-card)]">
                 <Image
-                  src="/training-brochure-internship.png"
-                  alt="Class to Career Internship Program — 6 months MERN"
+                  src="/training-lpa-infographic.png"
+                  alt="The Two LPAs of Career Growth — Learn, Practice, Apply"
                   width={800}
-                  height={600}
+                  height={800}
                   className="w-full object-contain"
                 />
-                <div className="p-5">
-                  <h3 className="font-bold text-foreground">Class to Career Internship Program</h3>
-                  <p className="mt-1 text-sm text-muted">24-week Full Stack + Internship journey — Offer Letter, ID Card &amp; Experience Letter included.</p>
-                </div>
               </div>
             </Reveal>
+
+            {/* Right — explainer text */}
             <Reveal delay={0.15}>
-              <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface-2)]">
-                <Image
-                  src="/training-brochure-curriculum.png"
-                  alt="Full Stack MERN with AI — detailed curriculum breakdown"
-                  width={800}
-                  height={600}
-                  className="w-full object-contain"
-                />
-                <div className="p-5">
-                  <h3 className="font-bold text-foreground">Curriculum Breakdown</h3>
-                  <p className="mt-1 text-sm text-muted">Week-by-week structure — 16 weeks Prep &amp; Learning + 8 weeks hands-on Experience Phase.</p>
-                </div>
+              <span className="eyebrow mb-5">The Secret to a High Salary</span>
+              <h2 className="heading-2 mt-5">
+                The Two <span className="gradient-text">LPAs</span> of Career Growth
+              </h2>
+              <p className="body-lg mt-5 text-muted">
+                Most people chase a high LPA (Lakhs Per Annum) without mastering the other LPA —
+                the method that makes it inevitable.
+              </p>
+              <div className="mt-8 space-y-5">
+                {[
+                  { step: 'L', color: 'text-cyan-300 bg-cyan-500/10 border-cyan-500/30', label: 'Learn', desc: 'Gain a valuable, in-demand skill through structured, expert-led training.' },
+                  { step: 'P', color: 'text-blue-400 bg-blue-500/10 border-blue-500/30', label: 'Practice', desc: 'Reinforce every concept through daily coding challenges, assessments, and real exercises.' },
+                  { step: 'A', color: 'text-violet-400 bg-violet-500/10 border-violet-500/30', label: 'Apply', desc: 'Solve real-world problems by building production-grade projects that employers notice.' },
+                ].map(({ step, color, label, desc }) => (
+                  <div key={label} className="flex items-start gap-4">
+                    <div className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border text-lg font-black ${color}`}>
+                      {step}
+                    </div>
+                    <div>
+                      <div className="font-semibold text-foreground">{label}</div>
+                      <div className="mt-0.5 text-sm text-muted">{desc}</div>
+                    </div>
+                  </div>
+                ))}
               </div>
+              <blockquote className="mt-8 border-l-2 border-primary pl-5 text-sm italic text-muted">
+                &ldquo;A great salary is just the natural result of learning a skill, practising it
+                daily, and applying it to solve real problems.&rdquo;
+              </blockquote>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* ── Career Guidance Videos ─────────────────────────── */}
+      {/* ── Career Guidance Video ──────────────────────────── */}
       <section className="surface-elevated section-y">
         <div className="container-px">
           <Reveal className="mx-auto max-w-2xl text-center mb-12">
@@ -508,38 +512,34 @@ export default function TrainingPageClient() {
               <span className="gradient-text">Tech Career Path</span>
             </h2>
             <p className="body-lg mt-5 text-muted">
-              Watch these curated videos to understand the best career paths in technology and
+              Watch this curated video to understand the best career paths in technology and
               how to position yourself for a high-paying role.
             </p>
           </Reveal>
 
-          <div className="grid gap-8 md:grid-cols-2">
-            {ytVideos.map((v, i) => (
-              <Reveal key={v.id} delay={i * 0.1}>
-                <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface-2)]">
-                  <div className="relative aspect-video w-full">
-                    <iframe
-                      src={`https://www.youtube.com/embed/${v.id}?rel=0&modestbranding=1`}
-                      title={v.title}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="absolute inset-0 h-full w-full"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <div className="mb-1 flex items-center gap-2">
-                      <Play className="h-4 w-4 text-red-500" />
-                      <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-                        {v.channel}
-                      </span>
-                    </div>
-                    <h3 className="font-bold text-foreground">{v.title}</h3>
-                  </div>
+          <Reveal className="mx-auto max-w-3xl">
+            <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface-2)]">
+              <div className="relative aspect-video w-full">
+                <iframe
+                  src={`https://www.youtube.com/embed/${careerVideo.id}?rel=0&modestbranding=1`}
+                  title={careerVideo.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="absolute inset-0 h-full w-full"
+                  loading="lazy"
+                />
+              </div>
+              <div className="p-5">
+                <div className="mb-1 flex items-center gap-2">
+                  <Play className="h-4 w-4 text-red-500" />
+                  <span className="text-xs font-semibold uppercase tracking-wider text-muted">
+                    {careerVideo.channel}
+                  </span>
                 </div>
-              </Reveal>
-            ))}
-          </div>
+                <h3 className="font-bold text-foreground">{careerVideo.title}</h3>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
