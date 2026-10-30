@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import ChatBot from "@/components/ChatBot";
 import CursorEffect from "@/components/CursorEffect";
 import ScrollExperience from "@/components/ScrollExperience";
+import { instituteInfo } from "@/lib/data/institute";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -111,7 +112,11 @@ function LocalBusinessJsonLd() {
       longitude: 78.4836,
     },
     openingHours: "Mo-Sa 09:00-19:00",
-    sameAs: [],
+    sameAs: [
+      instituteInfo.social.instagram,
+      instituteInfo.social.linkedin,
+      instituteInfo.social.youtube,
+    ],
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: "4.9",

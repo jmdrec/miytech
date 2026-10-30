@@ -7,8 +7,6 @@ import {
   Instagram,
   Linkedin,
   Youtube,
-  Twitter,
-  Facebook,
   ArrowUpRight,
 } from 'lucide-react';
 import { instituteInfo } from '@/lib/data/institute';
@@ -37,8 +35,6 @@ const socialLinks = [
   { name: 'Instagram', href: instituteInfo.social.instagram, icon: Instagram },
   { name: 'LinkedIn', href: instituteInfo.social.linkedin, icon: Linkedin },
   { name: 'YouTube', href: instituteInfo.social.youtube, icon: Youtube },
-  { name: 'Twitter', href: instituteInfo.social.twitter, icon: Twitter },
-  { name: 'Facebook', href: instituteInfo.social.facebook, icon: Facebook },
 ];
 
 export default function Footer() {

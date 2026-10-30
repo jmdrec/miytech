@@ -12,11 +12,9 @@ export const instituteInfo = {
     landline: "08514-000000",
   },
   social: {
-    instagram: "#",
-    linkedin: "#",
-    youtube: "#",
-    twitter: "#",
-    facebook: "#",
+    instagram: "https://www.instagram.com/miytech_nandyal/",
+    linkedin: "https://www.linkedin.com/company/miytech/posts/",
+    youtube: "https://www.youtube.com/@miytechndl",
   },
   stats: {
     studentsPlaced: "50+",
