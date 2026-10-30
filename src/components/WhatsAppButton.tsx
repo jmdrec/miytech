@@ -22,7 +22,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
 export default function WhatsAppButton() {
   const [isTooltipVisible, setIsTooltipVisible] = useState(true);
 
-  const whatsappUrl = `https://wa.me/${instituteInfo.contact.whatsapp.replace(/\D/g, '')}?text=Hi%20miytech!%20I%27m%20interested%20in%20your%20courses.%20Please%20share%20more%20details.`;
+  const whatsappUrl = `https://wa.me/${instituteInfo.contact.whatsapp.replace(/\D/g, '')}?text=Hi%20miytech!%20I%27m%20interested%20in%20your%20programs.%20Please%20share%20more%20details.`;
 
   return (
     <div className="fixed bottom-6 left-6 z-50 flex items-end gap-3 flex-row-reverse">

@@ -387,7 +387,7 @@ export default function InternshipsPage() {
               Not sure which track fits you?
             </h2>
             <p className="text-muted max-w-2xl mx-auto mb-8">
-              Message us with your course, semester, and goal. We&apos;ll help you pick the free
+              Message us with your program, semester, and goal. We&apos;ll help you pick the free
               internship model or the premium program — only what you actually need.
             </p>
             <div className="flex flex-wrap justify-center gap-3">

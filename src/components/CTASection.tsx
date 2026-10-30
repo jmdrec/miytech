@@ -9,7 +9,7 @@ export default function CTASection() {
   const whatsappUrl = `https://wa.me/${instituteInfo.contact.whatsapp.replace(
     /\D/g,
     ''
-  )}?text=Hi%20miytech!%20I%27m%20interested%20in%20your%20courses.`;
+  )}?text=Hi%20miytech!%20I%27m%20interested%20in%20your%20programs.`;
 
   return (
     <section className="surface-elevated section-y relative overflow-hidden">

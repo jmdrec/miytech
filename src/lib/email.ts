@@ -51,12 +51,12 @@ export async function sendEnquiryEmail(payload: EnquiryPayload) {
   });
 
   const lines = [
-    'New course enquiry from miytech.in',
+    'New program enquiry from miytech.in',
     '',
     `Name: ${payload.name}`,
     `Phone: ${payload.phone}`,
     `Email: ${payload.email || 'Not provided'}`,
-    `Course: ${payload.course}`,
+    `Program: ${payload.course}`,
     '',
     'Message:',
     payload.message?.trim() || 'No message provided.',
@@ -71,11 +71,11 @@ export async function sendEnquiryEmail(payload: EnquiryPayload) {
     subject: `New enquiry: ${payload.course} — ${payload.name}`,
     text: lines.join('\n'),
     html: `
-      <h2>New course enquiry from miytech.in</h2>
+      <h2>New program enquiry from miytech.in</h2>
       <p><strong>Name:</strong> ${escapeHtml(payload.name)}</p>
       <p><strong>Phone:</strong> ${escapeHtml(payload.phone)}</p>
       <p><strong>Email:</strong> ${escapeHtml(payload.email || 'Not provided')}</p>
-      <p><strong>Course:</strong> ${escapeHtml(payload.course)}</p>
+      <p><strong>Program:</strong> ${escapeHtml(payload.course)}</p>
       <p><strong>Message:</strong></p>
       <p>${escapeHtml(payload.message?.trim() || 'No message provided.').replace(/\n/g, '<br>')}</p>
       <hr>

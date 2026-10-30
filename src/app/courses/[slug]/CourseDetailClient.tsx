@@ -61,7 +61,7 @@ function WhatsAppSvg({ className }: { className?: string }) {
 
 export default function CourseDetailClient({ course, relatedCourses, instituteInfo }: Props) {
   const [openModule, setOpenModule] = useState<number | null>(0);
-  const waUrl = `https://wa.me/${instituteInfo.contact.whatsapp.replace(/\D/g, '')}?text=Hi!%20I'm%20interested%20in%20${encodeURIComponent(course.title)}%20course.%20Please%20share%20more%20details.`;
+  const waUrl = `https://wa.me/${instituteInfo.contact.whatsapp.replace(/\D/g, '')}?text=Hi!%20I'm%20interested%20in%20${encodeURIComponent(course.title)}%20program.%20Please%20share%20more%20details.`;
   const enquiryUrl = `/contact?course=${encodeURIComponent(course.title)}`;
   const modeInfo = modeLabel(course.mode);
 
@@ -80,7 +80,7 @@ export default function CourseDetailClient({ course, relatedCourses, instituteIn
           <nav className="flex items-center gap-2 text-xs text-gray-500 mb-6">
             <Link href="/" className="hover:text-primary transition-colors">Home</Link>
             <ChevronRight className="w-3 h-3" />
-            <Link href="/courses" className="hover:text-primary transition-colors">Courses</Link>
+            <Link href="/courses" className="hover:text-primary transition-colors">Programs</Link>
             <ChevronRight className="w-3 h-3" />
             <span className="text-gray-300">{course.shortTitle}</span>
           </nav>
@@ -175,7 +175,7 @@ export default function CourseDetailClient({ course, relatedCourses, instituteIn
               Skills &amp; Value You&apos;ll Acquire
             </motion.h2>
             <motion.p variants={fadeUp} custom={1} className="text-gray-500 text-sm">
-              Key competencies you will develop in this course
+              Key competencies you will develop in this program
             </motion.p>
           </motion.div>
 
@@ -231,7 +231,7 @@ export default function CourseDetailClient({ course, relatedCourses, instituteIn
       <section className="py-16 bg-[#0A0A0A]">
         <div className="container mx-auto px-4">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} className="mb-10">
-            <motion.h2 variants={fadeUp} custom={0} className="text-2xl sm:text-3xl font-bold mb-2">Course Curriculum</motion.h2>
+            <motion.h2 variants={fadeUp} custom={0} className="text-2xl sm:text-3xl font-bold mb-2">Program Curriculum</motion.h2>
             <motion.p variants={fadeUp} custom={1} className="text-gray-500 text-sm">
               {course.curriculum.length} modules &middot; {course.durationHours || course.duration} of structured content
             </motion.p>
@@ -310,7 +310,7 @@ export default function CourseDetailClient({ course, relatedCourses, instituteIn
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} className="mb-10">
             <motion.h2 variants={fadeUp} custom={0} className="text-2xl sm:text-3xl font-bold mb-2">Career Opportunities</motion.h2>
             <motion.p variants={fadeUp} custom={1} className="text-gray-500 text-sm">
-              Completing this course opens doors to high-demand career paths
+              Completing this program opens doors to high-demand career paths
             </motion.p>
           </motion.div>
 
@@ -394,7 +394,7 @@ export default function CourseDetailClient({ course, relatedCourses, instituteIn
       <section className="py-16 bg-background">
         <div className="container mx-auto px-4">
           <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0} className="text-2xl sm:text-3xl font-bold mb-8">
-            Course Highlights
+            Program Highlights
           </motion.h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl">
             {course.highlights.map((item, i) => (
@@ -435,7 +435,7 @@ export default function CourseDetailClient({ course, relatedCourses, instituteIn
       <section className="py-16 bg-[#0A0A0A]">
         <div className="container mx-auto px-4">
           <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0} className="text-2xl sm:text-3xl font-bold mb-8">
-            Related Courses
+            Related Programs
           </motion.h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {relatedCourses.map((c, i) => (

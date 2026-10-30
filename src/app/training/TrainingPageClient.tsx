@@ -236,7 +236,7 @@ export default function TrainingPageClient() {
                 href="/courses"
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-primary/25 transition-all hover:opacity-90 hover:-translate-y-0.5"
               >
-                Explore Courses <ArrowRight className="h-4 w-4" />
+                Explore Programs <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/contact"
@@ -602,7 +602,7 @@ export default function TrainingPageClient() {
               <div className="grid divide-x divide-[var(--line)] sm:grid-cols-2">
                 <div className="p-6 text-center">
                   <div className="text-2xl font-extrabold text-white">One-Time</div>
-                  <div className="mt-1 text-sm text-muted">Full payment — avail course discount</div>
+                  <div className="mt-1 text-sm text-muted">Full payment — avail program discount</div>
                 </div>
                 <div className="p-6 text-center">
                   <div className="text-2xl font-extrabold text-white">EMI Available</div>
@@ -658,7 +658,7 @@ export default function TrainingPageClient() {
                 href="/courses"
                 className="inline-flex items-center gap-2 rounded-xl border border-[var(--line-strong)] bg-transparent px-8 py-4 text-sm font-semibold text-foreground transition-all hover:bg-white/5 hover:-translate-y-0.5"
               >
-                Browse All Courses
+                Browse All Programs
               </Link>
             </div>
           </Reveal>

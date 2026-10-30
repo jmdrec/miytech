@@ -88,7 +88,7 @@ export default function Navigation() {
                   href="/courses"
                   className="px-4 py-2 text-foreground hover:text-primary transition-colors font-medium text-sm rounded-lg hover:bg-white/5 flex items-center gap-1"
                 >
-                  Courses
+                  Programs
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-200 ${
                       showMegaMenu ? 'rotate-180' : ''
@@ -134,13 +134,13 @@ export default function Navigation() {
                       </div>
                       <div className="mt-5 pt-4 border-t border-border/50 flex items-center justify-between">
                         <p className="text-xs text-muted">
-                          {instituteInfo.stats.coursesOffered} courses
+                          {instituteInfo.stats.coursesOffered} programs
                         </p>
                         <Link
                           href="/courses"
                           className="text-xs text-primary hover:text-primary-dark font-medium transition-colors"
                         >
-                          View All Courses →
+                          View All Programs →
                         </Link>
                       </div>
                     </motion.div>

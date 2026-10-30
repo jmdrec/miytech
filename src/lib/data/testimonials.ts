@@ -31,7 +31,7 @@ export const testimonials: Testimonial[] = [
     joinedCompany: "an IT services firm",
     linkedin: "#",
     content:
-      "The Data Analytics with Python & Power BI course gave me exactly what the industry looks for. Working on real datasets and business case studies made everything click. The mentors were patient and always available — highly recommended.",
+      "The Data Analytics with Python & Power BI program gave me exactly what the industry looks for. Working on real datasets and business case studies made everything click. The mentors were patient and always available — highly recommended.",
     rating: 5,
     course: "Data Analytics",
   },
@@ -55,7 +55,7 @@ export const testimonials: Testimonial[] = [
     joinedCompany: "an AI product company",
     linkedin: "#",
     content:
-      "The Agentic AI & Gen AI course at miytech is genuinely cutting-edge. Building autonomous agents with LangChain and RAG pipelines and then deploying them was a turning point for me. The in-person mentorship made all the difference.",
+      "The Agentic AI & Gen AI program at miytech is genuinely cutting-edge. Building autonomous agents with LangChain and RAG pipelines and then deploying them was a turning point for me. The in-person mentorship made all the difference.",
     rating: 5,
     course: "Agentic AI",
   },

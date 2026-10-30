@@ -16,7 +16,7 @@ import BrandLogo from '@/components/BrandLogo';
 
 const quickLinks = [
   { name: 'Home', href: '/' },
-  { name: 'All Courses', href: '/courses' },
+  { name: 'All Programs', href: '/courses' },
   { name: 'Internships', href: '/internships' },
   { name: 'Training', href: '/training' },
   { name: 'About Us', href: '/about' },
@@ -96,7 +96,7 @@ export default function Footer() {
           {/* Courses */}
           <div>
             <h3 className="font-semibold text-foreground mb-5 text-sm uppercase tracking-wider">
-              Courses
+              Programs
             </h3>
             <ul className="space-y-3">
               {courseLinks.map((link) => (

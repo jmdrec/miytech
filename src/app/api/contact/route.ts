@@ -48,7 +48,7 @@ export async function POST(request: Request) {
 
     if (!course) {
       return NextResponse.json(
-        { error: 'Please select a course.' },
+        { error: 'Please select a program.' },
         { status: 400 }
       );
     }

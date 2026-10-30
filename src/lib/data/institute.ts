@@ -36,7 +36,7 @@ export const instituteInfo = {
 
 export const navLinks = [
   { name: "Home", href: "/" },
-  { name: "Courses", href: "/courses" },
+  { name: "Programs", href: "/courses" },
   { name: "Internships", href: "/internships" },
   { name: "Blogs", href: "/blog" },
   { name: "About Us", href: "/about" },

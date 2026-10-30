@@ -7,7 +7,7 @@ import Counter from '@/components/ui/Counter';
 
 const statConfig = [
   { key: 'studentsPlaced' as const, icon: Users, label: 'Students Placed', color: 'text-blue-400' },
-  { key: 'coursesOffered' as const, icon: BookOpen, label: 'Tech Courses', color: 'text-cyan-400' },
+  { key: 'coursesOffered' as const, icon: BookOpen, label: 'Tech Programs', color: 'text-cyan-400' },
   { key: 'placementRate' as const, icon: Trophy, label: 'Placement Assistance', color: 'text-emerald-400' },
   { key: 'yearsExperience' as const, icon: Clock, label: 'Years Experience', color: 'text-sky-400' },
   { key: 'hiringPartners' as const, icon: Building2, label: 'Hiring Partners', color: 'text-amber-400' },

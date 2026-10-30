@@ -11,7 +11,7 @@ const slides = [
     title: 'Master the Future of Technology in Nandyal',
     subtitle:
       'From Agentic AI & Gen AI to Full Stack Development, DevOps, and System Design — get industry-ready with hands-on, mentor-led training.',
-    cta: 'Explore Courses',
+    cta: 'Explore Programs',
     ctaSecondary: 'Book Free Demo',
     ctaHref: '/courses',
     ctaSecondaryHref: '/contact',
@@ -23,7 +23,7 @@ const slides = [
     title: "Build Engineering Skills that AI Can't Replace",
     subtitle:
       'Learn real fundamentals while mastering how to leverage AI to code better, faster, and smarter. 100% job-ready training.',
-    cta: 'Explore Courses',
+    cta: 'Explore Programs',
     ctaSecondary: 'Talk to a Mentor',
     ctaHref: '/courses',
     ctaSecondaryHref: '/contact',
@@ -35,7 +35,7 @@ const slides = [
     title: 'Learn Practice and Apply',
     subtitle:
       "Join Nandyal\u2019s modern software institute and upgrade your skills with expert trainers, hands-on projects, and dedicated placement support.",
-    cta: 'View All Courses',
+    cta: 'View All Programs',
     ctaSecondary: 'Contact Us',
     ctaHref: '/courses',
     ctaSecondaryHref: '/contact',
@@ -59,7 +59,7 @@ const slides = [
     title: 'World-Class Tech Training, Right Here in Nandyal',
     subtitle:
       'Full Stack, Data Science, Agentic AI & DevOps — the same quality metros offer, with real projects and mentor-led batches in your hometown.',
-    cta: 'View All Courses',
+    cta: 'View All Programs',
     ctaSecondary: 'Book Free Demo',
     ctaHref: '/courses',
     ctaSecondaryHref: '/contact',
@@ -70,7 +70,7 @@ const slides = [
 
 const trustStats = [
   { value: '50+', label: 'Placed' },
-  { value: '11+', label: 'Courses' },
+  { value: '11+', label: 'Programs' },
   { value: '15+', label: 'Partners' },
   { value: '4.9', label: 'Rating', star: true },
 ];

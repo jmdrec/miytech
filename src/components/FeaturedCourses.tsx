@@ -55,7 +55,7 @@ export default function FeaturedCourses({ showHeader = true, limit }: FeaturedCo
             }
             description={
               <>
-                Structured, project-driven courses designed to make you truly{' '}
+                Structured, project-driven programs designed to make you truly{' '}
                 <span className="font-semibold text-foreground">job-ready</span>.
               </>
             }
@@ -176,7 +176,7 @@ export default function FeaturedCourses({ showHeader = true, limit }: FeaturedCo
                     href={`/courses/${course.slug}`}
                     className="group/link inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-all hover:gap-2.5"
                   >
-                    Course Details
+                    Program Details
                     <ChevronRight className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5" />
                   </Link>
                 </div>
@@ -193,7 +193,7 @@ export default function FeaturedCourses({ showHeader = true, limit }: FeaturedCo
             className="mt-14 text-center"
           >
             <Button href="/courses" size="lg" className="group">
-              View All {courses.length} Courses
+              View All {courses.length} Programs
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Button>
           </motion.div>

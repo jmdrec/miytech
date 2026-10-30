@@ -14,7 +14,7 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const course = getCourseBySlug(slug);
-  if (!course) return { title: 'Course Not Found' };
+  if (!course) return { title: 'Program Not Found' };
   return {
     title: `${course.title} - miytech`,
     description: course.description,

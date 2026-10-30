@@ -44,7 +44,7 @@ export default function ContactPageClient() {
       newErrors.phone = 'Enter a valid 10-digit mobile number';
     if (formState.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formState.email))
       newErrors.email = 'Enter a valid email address';
-    if (!formState.course) newErrors.course = 'Please select a course';
+    if (!formState.course) newErrors.course = 'Please select a program';
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -168,7 +168,7 @@ export default function ContactPageClient() {
             ))}
 
             <a
-              href={`https://wa.me/${instituteInfo.contact.whatsapp.replace(/\D/g, '')}?text=Hi%20miytech!%20I%27m%20interested%20in%20your%20courses.`}
+              href={`https://wa.me/${instituteInfo.contact.whatsapp.replace(/\D/g, '')}?text=Hi%20miytech!%20I%27m%20interested%20in%20your%20programs.`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 p-4 rounded-xl bg-green-500/10 border border-green-500/20 hover:bg-green-500/20 transition-colors"
@@ -282,7 +282,7 @@ export default function ContactPageClient() {
                     htmlFor="course"
                     className="block text-sm font-medium text-foreground mb-2"
                   >
-                    Interested Course *
+                    Interested Program *
                   </label>
                   <select
                     id="course"
@@ -293,7 +293,7 @@ export default function ContactPageClient() {
                       errors.course ? 'border-red-500' : 'border-border/50'
                     } ${!formState.course ? 'text-gray-500' : ''}`}
                   >
-                    <option value="">Select a course</option>
+                    <option value="">Select a program</option>
                     {courseOptions.map((course) => (
                       <option key={course} value={course} className="bg-card text-foreground">
                         {course}

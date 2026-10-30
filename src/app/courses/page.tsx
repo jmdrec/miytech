@@ -3,9 +3,9 @@ import FeaturedCourses from '@/components/FeaturedCourses';
 import CTASection from '@/components/CTASection';
 
 export const metadata: Metadata = {
-  title: 'Courses',
+  title: 'Programs',
   description:
-    'Explore industry-ready courses in Full Stack Development (MERN, Java), Agentic AI, Gen AI, AWS DevOps, Azure Cloud, Data Analytics, and System Design at miytech, Nandyal.',
+    'Explore industry-ready programs in Full Stack Development (MERN, Java), Agentic AI, Gen AI, AWS DevOps, Azure Cloud, Data Analytics, and System Design at miytech, Nandyal.',
 };
 
 export default function CoursesPage() {
@@ -16,7 +16,7 @@ export default function CoursesPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=70"
-          alt="Courses at miytech"
+          alt="Programs at miytech"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-gray-950/90 via-gray-950/70 to-gray-950/40" />
@@ -25,7 +25,7 @@ export default function CoursesPage() {
             miytech · Nandyal
           </p>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white max-w-xl leading-snug">
-            Master Software Development with our structured courses designed to make you{' '}
+            Master Software Development with our structured programs designed to make you{' '}
             <span className="text-primary">job-ready.</span>
           </h1>
         </div>

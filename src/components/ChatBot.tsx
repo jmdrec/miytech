@@ -13,7 +13,7 @@ interface ChatMessage {
 }
 
 const quickReplies = [
-  'Courses',
+  'Programs',
   'Internships',
   'Placements',
   'Timings',
@@ -24,10 +24,10 @@ function getBotReply(input: string): string {
   const q = input.toLowerCase();
 
   if (/(course|learn|program|training|syllabus|curriculum)/.test(q)) {
-    return "We offer Full Stack (MERN & Java Spring Boot), Data Science, Data Science + AI, Agentic AI & Gen AI, AI/ML, Data Analytics, AWS DevOps, Azure Cloud, SAP and System Design. Visit the Courses page for full curriculums, or tell me which one interests you!";
+    return "We offer Full Stack (MERN & Java Spring Boot), Data Science, Data Science + AI, Agentic AI & Gen AI, AI/ML, Data Analytics, AWS DevOps, Azure Cloud, SAP and System Design. Visit the Programs page for full curriculums, or tell me which one interests you!";
   }
   if (/(fee|price|cost|charge|rupee|₹|payment|emi|instal)/.test(q)) {
-    return "Please message us on WhatsApp or the Contact page and a counsellor will share the details for the course you are interested in.";
+    return "Please message us on WhatsApp or the Contact page and a counsellor will share the details for the program you are interested in.";
   }
   if (/(intern|stipend)/.test(q)) {
     return "We run a free, learning-based internship plus optional premium, placement-focused tracks (PDI, SDI, SAI, DMI, SMI) with real projects and interview cycles. Check the Internships page for details.";
@@ -45,12 +45,12 @@ function getBotReply(input: string): string {
     return "Yes! We offer free demo classes and a free counselling session. Head to the Contact page or WhatsApp us to book your slot.";
   }
   if (/(hi|hello|hey|good (morning|evening|afternoon))/.test(q)) {
-    return "Hi there! 👋 I'm the miytech assistant. Ask me about our courses, internships, placements, timings or how to contact us.";
+    return "Hi there! 👋 I'm the miytech assistant. Ask me about our programs, internships, placements, timings or how to contact us.";
   }
   if (/(thank|thanks|ok|great|cool)/.test(q)) {
     return "You're welcome! 😊 Anything else you'd like to know about miytech?";
   }
-  return "I'm here to help with courses, internships, placements, timings and contact details. For anything specific, tap a quick option below or message us on WhatsApp — our team responds fast!";
+  return "I'm here to help with programs, internships, placements, timings and contact details. For anything specific, tap a quick option below or message us on WhatsApp — our team responds fast!";
 }
 
 export default function ChatBot() {
@@ -79,7 +79,7 @@ export default function ChatBot() {
     setInput('');
   };
 
-  const whatsappUrl = `https://wa.me/${instituteInfo.contact.whatsapp.replace(/\D/g, '')}?text=Hi%20miytech!%20I%27m%20interested%20in%20your%20courses.%20Please%20share%20more%20details.`;
+  const whatsappUrl = `https://wa.me/${instituteInfo.contact.whatsapp.replace(/\D/g, '')}?text=Hi%20miytech!%20I%27m%20interested%20in%20your%20programs.%20Please%20share%20more%20details.`;
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
