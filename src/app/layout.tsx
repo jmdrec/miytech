@@ -35,11 +35,11 @@ export const metadata: Metadata = {
   },
   title: {
     default:
-      "miytech – Software Training Institute | Nandyal",
+      "miytech – Learn Practice and Apply | Nandyal",
     template: "%s | miytech",
   },
   description:
-    "Master Full Stack Development (MERN, Java Spring Boot), Agentic AI, Gen AI, DevOps (AWS, Azure), Data Science & System Design at miytech — Nandyal's modern software training institute with real projects, mentorship and placement support.",
+    "Master Full Stack Development (MERN, Java Spring Boot), Agentic AI, Gen AI, DevOps (AWS, Azure), Data Science & System Design at miytech — learn, practice and apply in Nandyal with real projects, mentorship and placement support.",
   keywords: [
     "software training Nandyal",
     "IT training Nandyal",
@@ -64,13 +64,13 @@ export const metadata: Metadata = {
     url: "https://miytech.in",
     siteName: "miytech",
     title:
-      "miytech – Software Training Institute | Nandyal",
+      "miytech – Learn Practice and Apply | Nandyal",
     description:
       "Master the future of technology in Nandyal. Full Stack, AI, DevOps, Data Science & System Design training with real projects and placement support.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "miytech – Software Training Institute | Nandyal",
+    title: "miytech – Learn Practice and Apply | Nandyal",
     description:
       "Master the future of technology in Nandyal. Hands-on software training with real projects and placement support.",
   },
@@ -93,7 +93,7 @@ function LocalBusinessJsonLd() {
     "@type": "EducationalOrganization",
     name: "miytech",
     description:
-      "miytech is a modern software training institute in Nandyal, Andhra Pradesh. Specializing in Full Stack Development, AI/ML, DevOps, Data Science, and System Design with real projects and placement support.",
+      "miytech is where you learn, practice and apply in Nandyal, Andhra Pradesh. Specializing in Full Stack Development, AI/ML, DevOps, Data Science, and System Design with real projects and placement support.",
     url: "https://miytech.in",
     telephone: "+91-95157-69681",
     email: "info@miytech.in",

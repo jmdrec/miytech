@@ -132,12 +132,6 @@ export default function CourseDetailClient({ course, relatedCourses, instituteIn
                 </div>
               </div>
 
-              {course.price && (
-                <div className="text-center mb-4">
-                  <span className="text-3xl font-extrabold text-foreground">{course.price}</span>
-                </div>
-              )}
-
               <Link href={enquiryUrl} className="flex items-center justify-center gap-2 w-full py-3 bg-gradient-primary text-white rounded-xl font-semibold text-sm hover:opacity-90 transition-opacity mb-4">
                 Enquiry <ArrowRight className="w-4 h-4" />
               </Link>

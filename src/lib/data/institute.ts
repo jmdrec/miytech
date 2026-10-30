@@ -1,6 +1,6 @@
 export const instituteInfo = {
   name: "miytech",
-  tagline: "Software Training Institute",
+  tagline: "Learn Practice and Apply",
   founded: 2024,
   location: "Nandyal, Andhra Pradesh, India",
   address:

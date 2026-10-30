@@ -19,7 +19,7 @@ export const testimonials: Testimonial[] = [
     joinedCompany: "a leading product company",
     linkedin: "#",
     content:
-      "miytech completely changed my career path. The MERN Stack program was intensely hands-on and every concept was reinforced with a real project. Within a few weeks of finishing, I cleared my interviews and joined as a full stack developer. Easily the best software training institute in Nandyal!",
+      "miytech completely changed my career path. The MERN Stack program was intensely hands-on and every concept was reinforced with a real project. Within a few weeks of finishing, I cleared my interviews and joined as a full stack developer. Easily the best place to learn, practice and apply in Nandyal!",
     rating: 5,
     course: "MERN Stack",
   },

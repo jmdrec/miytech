@@ -32,7 +32,7 @@ const slides = [
   },
   {
     id: 3,
-    title: 'Real-Time Software Training Institute',
+    title: 'Learn Practice and Apply',
     subtitle:
       "Join Nandyal\u2019s modern software institute and upgrade your skills with expert trainers, hands-on projects, and dedicated placement support.",
     cta: 'View All Courses',

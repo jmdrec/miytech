@@ -38,7 +38,7 @@ export default function BrandLogo({
           </span>
           {subtitle && (
             <span className="block text-[9px] text-muted uppercase tracking-[0.18em]">
-              Software Training Institute
+              Learn Practice and Apply
             </span>
           )}
         </span>

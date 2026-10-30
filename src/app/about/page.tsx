@@ -6,7 +6,7 @@ import CTASection from '@/components/CTASection';
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Learn about miytech — Nandyal\'s modern software training institute. Our vision, experience, and commitment to transforming careers in technology.',
+    'About miytech — learn, practice and apply in Nandyal. Our vision, experience, and commitment to transforming careers in technology.',
 };
 
 export default function AboutPage() {
@@ -26,7 +26,7 @@ export default function AboutPage() {
               <h1 className="text-3xl lg:text-4xl font-bold text-white drop-shadow-lg">
                 About miytech
               </h1>
-              <p className="text-gray-200 text-sm mt-1">Nandyal&apos;s Modern Software Training Institute</p>
+              <p className="text-gray-200 text-sm mt-1">Learn Practice and Apply</p>
             </div>
           </div>
 
@@ -36,7 +36,7 @@ export default function AboutPage() {
             </h2>
             <p className="text-muted text-lg leading-relaxed">
               Founded in 2024 with a vision to bring world-class technology education to
-              Nandyal, miytech is a modern software training institute. In our first
+              Nandyal, miytech is where you learn, practice and apply. In our first
               year, we have already placed 50+ students across 10+ batches and
               established ourselves as a trusted place to learn Full Stack, AI, DevOps,
               Data Science and System Design. Our mission is to empower the next

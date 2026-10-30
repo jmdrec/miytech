@@ -14,7 +14,6 @@ interface ChatMessage {
 
 const quickReplies = [
   'Courses',
-  'Fees',
   'Internships',
   'Placements',
   'Timings',
@@ -28,10 +27,10 @@ function getBotReply(input: string): string {
     return "We offer Full Stack (MERN & Java Spring Boot), Data Science, Data Science + AI, Agentic AI & Gen AI, AI/ML, Data Analytics, AWS DevOps, Azure Cloud, SAP and System Design. Visit the Courses page for full curriculums, or tell me which one interests you!";
   }
   if (/(fee|price|cost|charge|rupee|₹|payment|emi|instal)/.test(q)) {
-    return "Fees vary by course and are very affordable with EMI options. For the exact fee of a specific course, share the course name here or reach us on WhatsApp and our counsellor will guide you.";
+    return "Please message us on WhatsApp or the Contact page and a counsellor will share the details for the course you are interested in.";
   }
   if (/(intern|stipend)/.test(q)) {
-    return "We run a free, learning-based internship plus optional premium, placement-focused tracks (PDI, SDI, SAI, DMI, SMI) with real projects and interview cycles. Check the Internships page for details and fees.";
+    return "We run a free, learning-based internship plus optional premium, placement-focused tracks (PDI, SDI, SAI, DMI, SMI) with real projects and interview cycles. Check the Internships page for details.";
   }
   if (/(placement|job|hire|salary|package|career)/.test(q)) {
     return "We provide 100% placement assistance — resume building, mock interviews, and referrals. We've placed 50+ students across 10+ batches so far. Outcomes depend on your readiness and the market, and we support you fully.";
@@ -46,12 +45,12 @@ function getBotReply(input: string): string {
     return "Yes! We offer free demo classes and a free counselling session. Head to the Contact page or WhatsApp us to book your slot.";
   }
   if (/(hi|hello|hey|good (morning|evening|afternoon))/.test(q)) {
-    return "Hi there! 👋 I'm the miytech assistant. Ask me about our courses, fees, internships, placements, timings or how to contact us.";
+    return "Hi there! 👋 I'm the miytech assistant. Ask me about our courses, internships, placements, timings or how to contact us.";
   }
   if (/(thank|thanks|ok|great|cool)/.test(q)) {
     return "You're welcome! 😊 Anything else you'd like to know about miytech?";
   }
-  return "I'm here to help with courses, fees, internships, placements, timings and contact details. For anything specific, tap a quick option below or message us on WhatsApp — our team responds fast!";
+  return "I'm here to help with courses, internships, placements, timings and contact details. For anything specific, tap a quick option below or message us on WhatsApp — our team responds fast!";
 }
 
 export default function ChatBot() {
@@ -61,7 +60,7 @@ export default function ChatBot() {
     {
       id: 1,
       from: 'bot',
-      text: "Hi! 👋 Welcome to miytech — Nandyal's software training institute. How can I help you today?",
+      text: "Hi! 👋 Welcome to miytech — learn, practice and apply. How can I help you today?",
     },
   ]);
   const endRef = useRef<HTMLDivElement>(null);

@@ -179,11 +179,6 @@ export default function FeaturedCourses({ showHeader = true, limit }: FeaturedCo
                     Course Details
                     <ChevronRight className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5" />
                   </Link>
-                  {course.price && (
-                    <span className="text-lg font-extrabold text-foreground">
-                      {course.price}
-                    </span>
-                  )}
                 </div>
               </div>
             </motion.article>

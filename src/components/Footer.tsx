@@ -53,7 +53,7 @@ export default function Footer() {
               <BrandLogo markSize={44} textClassName="text-xl" />
             </Link>
             <p className="text-sm text-muted leading-relaxed mb-6">
-              A modern software training institute in Nandyal.
+              Learn, practice and apply in Nandyal.
               Empowering the next generation of tech professionals with
               real projects, mentorship, and placement support.
             </p>

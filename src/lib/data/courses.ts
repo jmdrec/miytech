@@ -67,7 +67,6 @@ export const courses: Course[] = [
     instructor: "miytech",
     rating: 4.9,
     reviews: "500+",
-    price: "₹29,999",
     curriculum: [
       { week: "Week 1", title: "Software Engineering Fundamentals", topics: ["Introduction to IT Industry & SDLC", "Agile & Scrum methodologies", "Git & GitHub version control", "VS Code setup & productivity tools"] },
       { week: "Week 2-3", title: "Web Design – HTML5 & CSS3", topics: ["HTML5 semantic structure", "CSS3, Flexbox & Grid layouts", "Bootstrap 5 & responsive design", "Building multi-page static websites"] },
@@ -114,7 +113,6 @@ export const courses: Course[] = [
     instructor: "miytech",
     rating: 4.9,
     reviews: "350+",
-    price: "₹34,999",
     curriculum: [
       { week: "Week 1-3", title: "Core Java & OOP", topics: ["Java syntax, data types, control flow", "Object-Oriented Programming (Encapsulation, Inheritance, Polymorphism, Abstraction)", "Collections Framework (List, Set, Map)", "Exception handling & file I/O", "Multi-threading basics"] },
       { week: "Week 4-5", title: "SQL & Database Design", topics: ["SQL fundamentals & advanced queries", "MySQL / PostgreSQL setup", "Schema design & normalization", "Joins, stored procedures, views", "Database indexing & optimization"] },
@@ -157,7 +155,6 @@ export const courses: Course[] = [
     badge: "Popular",
     slug: "data-analytics",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=75",
-    price: "₹19,999",
     curriculum: [
       { week: "Week 1-2", title: "Excel & Data Fundamentals", topics: ["Advanced Excel (VLOOKUP, Pivot Tables, Macros)", "Data types, cleaning & formatting", "Statistical functions & analysis", "Introduction to business analytics"] },
       { week: "Week 3-4", title: "SQL for Analytics", topics: ["SQL SELECT, WHERE, GROUP BY", "Joins (INNER, LEFT, RIGHT, FULL)", "Window functions & CTEs", "Database design basics"] },
@@ -197,7 +194,6 @@ export const courses: Course[] = [
     icon: "Cloud",
     slug: "aws-devops",
     image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&q=75",
-    price: "₹34,999",
     curriculum: [
       { week: "Week 1-2", title: "Linux & Networking Fundamentals", topics: ["Linux commands & shell scripting", "Networking basics (TCP/IP, DNS, HTTP)", "SSH, firewalls & security groups", "Package management & process control"] },
       { week: "Week 3-5", title: "AWS Core Services", topics: ["EC2 instances, AMIs & auto-scaling", "S3, CloudFront & static hosting", "RDS, DynamoDB & database management", "VPC, subnets & security groups", "IAM roles, policies & best practices", "Lambda & serverless architecture"] },
@@ -237,7 +233,6 @@ export const courses: Course[] = [
     icon: "Server",
     slug: "azure-cloud",
     image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=400&q=75",
-    price: "₹29,999",
     curriculum: [
       { week: "Week 1-2", title: "Azure Fundamentals (AZ-900)", topics: ["Cloud computing concepts & models", "Azure global infrastructure", "Core Azure services overview", "Azure pricing & SLA", "Azure Portal & CLI navigation"] },
       { week: "Week 3-4", title: "Compute & Networking", topics: ["Azure Virtual Machines & Scale Sets", "Azure App Service & Web Apps", "Virtual Networks, subnets & NSGs", "Load Balancers & Application Gateway", "Azure DNS & Traffic Manager"] },
@@ -278,7 +273,6 @@ export const courses: Course[] = [
     badge: "New",
     slug: "system-design",
     image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&q=75",
-    price: "₹49,999",
     curriculum: [
       { week: "Week 1-2", title: "System Design Fundamentals", topics: ["Scalability, reliability, availability concepts", "Load balancing strategies", "Horizontal vs vertical scaling", "CAP theorem & consistency models", "Back-of-the-envelope estimation"] },
       { week: "Week 3-4", title: "High-Level Design (HLD)", topics: ["URL Shortener (like Bitly) design", "Chat application (like WhatsApp) design", "Social media feed (like Twitter) design", "File storage (like Dropbox) design", "Video streaming (like YouTube) design"] },
@@ -318,7 +312,6 @@ export const courses: Course[] = [
     badge: "Popular",
     slug: "data-science",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=75",
-    price: "₹39,999",
     curriculum: [
       { week: "Week 1-2", title: "Python Programming for Data Science", topics: ["Python basics (variables, loops, functions)", "Data structures (lists, dicts, tuples, sets)", "File handling & modules", "Introduction to Jupyter Notebooks"] },
       { week: "Week 3-4", title: "Statistics & Probability", topics: ["Descriptive statistics (mean, median, mode)", "Probability distributions (Normal, Binomial, Poisson)", "Hypothesis testing (t-test, chi-square)", "Correlation & regression basics"] },
@@ -363,7 +356,6 @@ export const courses: Course[] = [
     heroText: "Gen AI",
     instructor: "miytech",
     rating: 4.9,
-    price: "₹89,999",
     curriculum: [
       { week: "Week 1-2", title: "AI & LLM Foundations", topics: ["Introduction to Generative AI landscape", "How LLMs work (Transformers, attention)", "OpenAI, Anthropic, Google Gemini APIs", "Prompt engineering techniques & best practices", "Token management & cost optimization"] },
       { week: "Week 3-4", title: "LangChain & Application Building", topics: ["LangChain fundamentals (chains, prompts, memory)", "Building conversational AI chatbots", "Tool usage & function calling", "Output parsing & structured responses", "LangSmith for debugging & tracing"] },
@@ -405,7 +397,6 @@ export const courses: Course[] = [
     badge: "Best in Market",
     slug: "ds-ai",
     image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=400&q=75",
-    price: "₹99,999",
     curriculum: [
       { week: "Month 1", title: "Python & Data Science Foundations", topics: ["Python programming essentials", "NumPy, Pandas, Matplotlib, Seaborn", "Statistics, probability & hypothesis testing", "SQL for data extraction"] },
       { week: "Month 2", title: "Machine Learning Foundations", topics: ["Supervised learning (Linear/Logistic Regression, SVM, Decision Trees)", "Unsupervised learning (K-Means, PCA, DBSCAN)", "Model evaluation (cross-validation, ROC, F1)", "Feature engineering & selection"] },
@@ -445,7 +436,6 @@ export const courses: Course[] = [
     icon: "Cpu",
     slug: "ai-ml-deep-learning",
     image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=400&q=75",
-    price: "₹119,999",
     curriculum: [
       { week: "Week 1-3", title: "ML Foundations & Classical Algorithms", topics: ["Supervised learning algorithms", "Unsupervised learning & clustering", "Model evaluation metrics & cross-validation", "Feature engineering & dimensionality reduction"] },
       { week: "Week 4-6", title: "Advanced ML & Ensemble Methods", topics: ["Ensemble methods (Bagging, Boosting, Stacking)", "XGBoost, LightGBM, CatBoost", "Hyperparameter optimization", "Time series analysis & forecasting"] },
@@ -486,7 +476,6 @@ export const courses: Course[] = [
     badge: "New",
     slug: "sap-training",
     image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=75",
-    price: "₹29,999",
     curriculum: [
       { week: "Week 1-2", title: "ERP & SAP Foundations", topics: ["ERP lifecycle overview", "SAP ecosystem and modules", "Business process fundamentals", "Navigation and transaction basics"] },
       { week: "Week 3-5", title: "Module Workflows", topics: ["Functional workflow practice", "Master data basics", "Document flow and reports", "Hands-on exercises with sample scenarios"] },
