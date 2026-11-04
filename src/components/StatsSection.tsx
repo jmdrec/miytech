@@ -28,7 +28,7 @@ export default function StatsSection() {
               transition={{ delay: index * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="group flex flex-col items-center rounded-2xl border border-[var(--line)] bg-[var(--surface-2)] p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(56,189,248,0.28)]"
             >
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white/5 transition-colors group-hover:bg-primary/15">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--wash)] transition-colors group-hover:bg-primary/15">
                 <stat.icon className={`h-6 w-6 ${stat.color}`} />
               </div>
               <Counter

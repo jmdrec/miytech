@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { instituteInfo, courseCategories } from '@/lib/data/institute';
 import BrandLogo from '@/components/BrandLogo';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const categoryIcons: Record<string, React.ReactNode> = {
   'Full Stack Development': <Code2 className="w-4 h-4" />,
@@ -73,7 +74,7 @@ export default function Navigation() {
             <div className="hidden lg:flex items-center gap-1">
               <Link
                 href="/"
-                className="px-4 py-2 text-foreground hover:text-primary transition-colors font-medium text-sm rounded-lg hover:bg-white/5"
+                className="px-4 py-2 text-foreground hover:text-primary transition-colors font-medium text-sm rounded-lg hover:bg-[var(--wash)]"
               >
                 Home
               </Link>
@@ -86,7 +87,7 @@ export default function Navigation() {
               >
                 <Link
                   href="/courses"
-                  className="px-4 py-2 text-foreground hover:text-primary transition-colors font-medium text-sm rounded-lg hover:bg-white/5 flex items-center gap-1"
+                  className="px-4 py-2 text-foreground hover:text-primary transition-colors font-medium text-sm rounded-lg hover:bg-[var(--wash)] flex items-center gap-1"
                 >
                   Programs
                   <ChevronDown
@@ -103,7 +104,7 @@ export default function Navigation() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 10, scale: 0.98 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[720px] max-h-[80vh] overflow-y-auto bg-[#0f172a] border border-border rounded-2xl shadow-2xl shadow-black/40 p-6"
+                      className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[720px] max-h-[80vh] overflow-y-auto bg-[var(--surface-2)] border border-[var(--line)] rounded-2xl shadow-2xl p-6"
                     >
                       <div className="grid grid-cols-2 gap-6">
                         {courseCategories.map((cat) => (
@@ -123,7 +124,7 @@ export default function Navigation() {
                                 <Link
                                   key={item.href}
                                   href={item.href}
-                                  className="block px-3 py-2 text-sm text-gray-400 hover:text-primary hover:bg-primary/5 rounded-lg transition-all"
+                                  className="block px-3 py-2 text-sm text-muted hover:text-primary hover:bg-primary/5 rounded-lg transition-all"
                                 >
                                   {item.name}
                                 </Link>
@@ -150,39 +151,40 @@ export default function Navigation() {
 
               <Link
                 href="/internships"
-                className="px-4 py-2 text-foreground hover:text-primary transition-colors font-medium text-sm rounded-lg hover:bg-white/5"
+                className="px-4 py-2 text-foreground hover:text-primary transition-colors font-medium text-sm rounded-lg hover:bg-[var(--wash)]"
               >
                 Internships
               </Link>
 
               <Link
                 href="/training"
-                className="px-4 py-2 text-foreground hover:text-primary transition-colors font-medium text-sm rounded-lg hover:bg-white/5"
+                className="px-4 py-2 text-foreground hover:text-primary transition-colors font-medium text-sm rounded-lg hover:bg-[var(--wash)]"
               >
                 Training
               </Link>
 
               <Link
                 href="/blog"
-                className="px-4 py-2 text-foreground hover:text-primary transition-colors font-medium text-sm rounded-lg hover:bg-white/5"
+                className="px-4 py-2 text-foreground hover:text-primary transition-colors font-medium text-sm rounded-lg hover:bg-[var(--wash)]"
               >
                 Blogs
               </Link>
 
               <Link
                 href="/about"
-                className="px-4 py-2 text-foreground hover:text-primary transition-colors font-medium text-sm rounded-lg hover:bg-white/5"
+                className="px-4 py-2 text-foreground hover:text-primary transition-colors font-medium text-sm rounded-lg hover:bg-[var(--wash)]"
               >
                 About Us
               </Link>
 
               <Link
                 href="/contact"
-                className="px-4 py-2 text-foreground hover:text-primary transition-colors font-medium text-sm rounded-lg hover:bg-white/5"
+                className="px-4 py-2 text-foreground hover:text-primary transition-colors font-medium text-sm rounded-lg hover:bg-[var(--wash)]"
               >
                 Contact Us
               </Link>
 
+              <ThemeToggle className="ml-2" />
               <Link
                 href="/login"
                 className="ml-2 px-5 py-2.5 bg-gradient-primary text-white rounded-xl font-semibold text-sm hover:opacity-90 transition-opacity shadow-lg shadow-primary/20"
@@ -191,14 +193,16 @@ export default function Navigation() {
               </Link>
             </div>
 
-            {/* Mobile Menu Toggle */}
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden p-2 text-foreground hover:text-primary transition-colors"
-              aria-label="Toggle menu"
-            >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+            <div className="flex items-center gap-2 lg:hidden">
+              <ThemeToggle />
+              <button
+                onClick={() => setIsOpen(!isOpen)}
+                className="p-2 text-foreground hover:text-primary transition-colors"
+                aria-label="Toggle menu"
+              >
+                {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
           </div>
         </div>
 
@@ -215,7 +219,7 @@ export default function Navigation() {
               <div className="container-px py-6 space-y-1 max-h-[80vh] overflow-y-auto">
                 <Link
                   href="/"
-                  className="block py-3 px-4 text-foreground hover:text-primary hover:bg-white/5 rounded-lg transition-all font-medium"
+                  className="block py-3 px-4 text-foreground hover:text-primary hover:bg-[var(--wash)] rounded-lg transition-all font-medium"
                   onClick={() => setIsOpen(false)}
                 >
                   Home
@@ -237,7 +241,7 @@ export default function Navigation() {
                       <Link
                         key={item.href}
                         href={item.href}
-                        className="block py-2 pl-12 pr-4 text-sm text-gray-400 hover:text-primary hover:bg-white/5 rounded-lg transition-all"
+                        className="block py-2 pl-12 pr-4 text-sm text-muted hover:text-primary hover:bg-[var(--wash)] rounded-lg transition-all"
                         onClick={() => setIsOpen(false)}
                       >
                         {item.name}
@@ -248,7 +252,7 @@ export default function Navigation() {
 
                 <Link
                   href="/internships"
-                  className="block py-3 px-4 text-foreground hover:text-primary hover:bg-white/5 rounded-lg transition-all font-medium"
+                  className="block py-3 px-4 text-foreground hover:text-primary hover:bg-[var(--wash)] rounded-lg transition-all font-medium"
                   onClick={() => setIsOpen(false)}
                 >
                   Internships
@@ -256,7 +260,7 @@ export default function Navigation() {
 
                 <Link
                   href="/training"
-                  className="block py-3 px-4 text-foreground hover:text-primary hover:bg-white/5 rounded-lg transition-all font-medium"
+                  className="block py-3 px-4 text-foreground hover:text-primary hover:bg-[var(--wash)] rounded-lg transition-all font-medium"
                   onClick={() => setIsOpen(false)}
                 >
                   Training
@@ -264,21 +268,21 @@ export default function Navigation() {
 
                 <Link
                   href="/blog"
-                  className="block py-3 px-4 text-foreground hover:text-primary hover:bg-white/5 rounded-lg transition-all font-medium"
+                  className="block py-3 px-4 text-foreground hover:text-primary hover:bg-[var(--wash)] rounded-lg transition-all font-medium"
                   onClick={() => setIsOpen(false)}
                 >
                   Blogs
                 </Link>
                 <Link
                   href="/about"
-                  className="block py-3 px-4 text-foreground hover:text-primary hover:bg-white/5 rounded-lg transition-all font-medium"
+                  className="block py-3 px-4 text-foreground hover:text-primary hover:bg-[var(--wash)] rounded-lg transition-all font-medium"
                   onClick={() => setIsOpen(false)}
                 >
                   About Us
                 </Link>
                 <Link
                   href="/contact"
-                  className="block py-3 px-4 text-foreground hover:text-primary hover:bg-white/5 rounded-lg transition-all font-medium"
+                  className="block py-3 px-4 text-foreground hover:text-primary hover:bg-[var(--wash)] rounded-lg transition-all font-medium"
                   onClick={() => setIsOpen(false)}
                 >
                   Contact Us

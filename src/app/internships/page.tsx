@@ -169,7 +169,7 @@ export default function InternshipsPage() {
               </Link>
               <a
                 href="#premium"
-                className="px-6 py-3 glass rounded-xl font-semibold text-sm text-foreground hover:bg-white/10 transition-all"
+                className="px-6 py-3 glass rounded-xl font-semibold text-sm text-foreground hover:bg-[var(--wash)] transition-all"
               >
                 Premium training &amp; fees
               </a>
@@ -267,12 +267,12 @@ export default function InternshipsPage() {
                 <h3 className="font-bold text-lg text-foreground mb-4 leading-snug">{t.name}</h3>
 
                 <div className="grid grid-cols-2 gap-3 mb-4">
-                  <div className="rounded-lg bg-white/5 p-3">
+                  <div className="rounded-lg bg-[var(--wash)] p-3">
                     <div className="text-[10px] uppercase tracking-wider text-muted mb-1">Program fee</div>
                     <div className="text-sm font-semibold text-foreground">{t.fee}</div>
                     <div className="text-[10px] text-muted mt-0.5">Instalments: {t.instalment}</div>
                   </div>
-                  <div className="rounded-lg bg-white/5 p-3">
+                  <div className="rounded-lg bg-[var(--wash)] p-3">
                     <div className="text-[10px] uppercase tracking-wider text-muted mb-1">Stipend</div>
                     <div className="text-sm font-semibold text-foreground">{t.stipend}</div>
                     <div className="text-[10px] text-muted mt-0.5">Support: {t.support}</div>
@@ -289,7 +289,7 @@ export default function InternshipsPage() {
                   <div className="text-[10px] uppercase tracking-wider text-muted mb-2">Skills you&apos;ll learn</div>
                   <div className="flex flex-wrap gap-1.5">
                     {t.skills.map((s) => (
-                      <span key={s} className="px-2 py-1 rounded-md bg-white/5 text-[11px] text-gray-300">{s}</span>
+                      <span key={s} className="px-2 py-1 rounded-md bg-[var(--wash)] text-[11px] text-muted">{s}</span>
                     ))}
                   </div>
                 </div>
@@ -401,7 +401,7 @@ export default function InternshipsPage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 glass rounded-xl font-semibold text-sm text-foreground hover:bg-white/10 transition-all inline-flex items-center gap-2"
+                className="px-6 py-3 glass rounded-xl font-semibold text-sm text-foreground hover:bg-[var(--wash)] transition-all inline-flex items-center gap-2"
               >
                 <MessageCircle className="w-4 h-4" /> WhatsApp
               </a>

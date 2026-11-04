@@ -223,11 +223,11 @@ export default function TrainingPageClient() {
               <Zap className="h-3 w-3" />
               The miytech Way of Training
             </span>
-            <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl max-w-3xl">
+            <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl max-w-3xl">
               Learn. Practice. Apply.{' '}
               <span className="gradient-text">Get Hired.</span>
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
               Real training for real results. Our structured, project-driven programs turn beginners
               into confident, job-ready software professionals — right here in Nandyal.
             </p>
@@ -240,7 +240,7 @@ export default function TrainingPageClient() {
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--line-strong)] bg-[var(--wash)] px-7 py-3.5 text-sm font-semibold text-foreground backdrop-blur-sm transition-all hover:bg-[var(--surface-3)] hover:-translate-y-0.5"
               >
                 Book Free Demo
               </Link>
@@ -313,7 +313,7 @@ export default function TrainingPageClient() {
                   <p className="mb-6 text-sm leading-relaxed text-muted">{p.description}</p>
                   <ul className="space-y-2.5">
                     {p.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2.5 text-sm text-slate-300">
+                      <li key={f} className="flex items-start gap-2.5 text-sm text-muted">
                         <CheckCircle2 className={`mt-0.5 h-4 w-4 flex-shrink-0 ${p.color}`} />
                         {f}
                       </li>
@@ -366,10 +366,10 @@ export default function TrainingPageClient() {
                     <div
                       key={row.topic}
                       className={`grid grid-cols-2 items-center px-5 py-3 text-sm ${
-                        i % 2 === 0 ? '' : 'bg-white/[0.02]'
+                        i % 2 === 0 ? '' : 'bg-[var(--wash)]'
                       } border-b border-[var(--line)] last:border-0`}
                     >
-                      <div className="flex items-center gap-2.5 text-slate-200">
+                      <div className="flex items-center gap-2.5 text-foreground">
                         <span className="w-6 flex-shrink-0 text-center text-base">{row.icon}</span>
                         {row.topic}
                       </div>
@@ -380,7 +380,7 @@ export default function TrainingPageClient() {
                     <span className="text-xs font-bold uppercase tracking-wider text-primary">
                       Total (Prep &amp; Learning)
                     </span>
-                    <span className="font-extrabold text-white">16 Weeks</span>
+                    <span className="font-extrabold text-foreground">16 Weeks</span>
                   </div>
                 </div>
               </div>
@@ -401,10 +401,10 @@ export default function TrainingPageClient() {
                     <div
                       key={row.topic}
                       className={`grid grid-cols-2 items-center px-5 py-3 text-sm ${
-                        i % 2 === 0 ? '' : 'bg-white/[0.02]'
+                        i % 2 === 0 ? '' : 'bg-[var(--wash)]'
                       } border-b border-[var(--line)] last:border-0`}
                     >
-                      <div className="flex items-center gap-2.5 text-slate-200">
+                      <div className="flex items-center gap-2.5 text-foreground">
                         <span className="w-6 flex-shrink-0 text-center text-base">{row.icon}</span>
                         {row.topic}
                       </div>
@@ -415,7 +415,7 @@ export default function TrainingPageClient() {
                     <span className="text-xs font-bold uppercase tracking-wider text-violet-400">
                       Total Experience
                     </span>
-                    <span className="font-extrabold text-white">8 Weeks</span>
+                    <span className="font-extrabold text-foreground">8 Weeks</span>
                   </div>
                 </div>
               </div>
@@ -441,7 +441,7 @@ export default function TrainingPageClient() {
             <div className="inline-flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/10 px-8 py-5">
               <Clock className="h-6 w-6 text-primary" />
               <div className="text-left">
-                <div className="text-2xl font-extrabold text-white">24 Weeks (6 Months)</div>
+                <div className="text-2xl font-extrabold text-foreground">24 Weeks (6 Months)</div>
                 <div className="text-sm text-muted">Complete Full Stack Journey with AI Integration</div>
               </div>
             </div>
@@ -601,11 +601,11 @@ export default function TrainingPageClient() {
               </div>
               <div className="grid divide-x divide-[var(--line)] sm:grid-cols-2">
                 <div className="p-6 text-center">
-                  <div className="text-2xl font-extrabold text-white">One-Time</div>
+                  <div className="text-2xl font-extrabold text-foreground">One-Time</div>
                   <div className="mt-1 text-sm text-muted">Full payment — avail program discount</div>
                 </div>
                 <div className="p-6 text-center">
-                  <div className="text-2xl font-extrabold text-white">EMI Available</div>
+                  <div className="text-2xl font-extrabold text-foreground">EMI Available</div>
                   <div className="mt-1 text-sm text-muted">Pay in easy monthly instalments</div>
                 </div>
               </div>
@@ -656,7 +656,7 @@ export default function TrainingPageClient() {
               </Link>
               <Link
                 href="/courses"
-                className="inline-flex items-center gap-2 rounded-xl border border-[var(--line-strong)] bg-transparent px-8 py-4 text-sm font-semibold text-foreground transition-all hover:bg-white/5 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--line-strong)] bg-transparent px-8 py-4 text-sm font-semibold text-foreground transition-all hover:bg-[var(--wash)] hover:-translate-y-0.5"
               >
                 Browse All Programs
               </Link>

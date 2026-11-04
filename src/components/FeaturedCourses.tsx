@@ -103,7 +103,7 @@ export default function FeaturedCourses({ showHeader = true, limit }: FeaturedCo
                 <div className="absolute bottom-4 right-4 flex gap-2">
                   <span
                     className={`rounded-md px-2 py-1 text-[10px] font-semibold ${
-                      levelColors[course.level] || 'bg-slate-700/60 text-slate-300'
+                      levelColors[course.level] || 'bg-slate-700/60 text-[var(--ink-soft)]'
                     }`}
                   >
                     {course.level}
@@ -137,7 +137,7 @@ export default function FeaturedCourses({ showHeader = true, limit }: FeaturedCo
 
                 <ul className="mb-6 space-y-2.5">
                   {course.highlights.slice(0, 2).map((h, i) => (
-                    <li key={i} className="flex items-start gap-2.5 text-sm text-slate-300">
+                    <li key={i} className="flex items-start gap-2.5 text-sm text-[var(--ink-soft)]">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary/80" />
                       <span className="line-clamp-1">{h}</span>
                     </li>
@@ -148,13 +148,13 @@ export default function FeaturedCourses({ showHeader = true, limit }: FeaturedCo
                   {course.technologies.slice(0, 4).map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-white/[0.06] bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-300"
+                      className="rounded-md border border-[var(--line)] bg-[var(--wash)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-soft)]"
                     >
                       {tech}
                     </span>
                   ))}
                   {course.technologies.length > 4 && (
-                    <span className="rounded-md border border-white/[0.06] bg-white/5 px-2.5 py-1 text-[11px] font-medium text-muted">
+                    <span className="rounded-md border border-[var(--line)] bg-[var(--wash)] px-2.5 py-1 text-[11px] font-medium text-muted">
                       +{course.technologies.length - 4}
                     </span>
                   )}
@@ -166,12 +166,12 @@ export default function FeaturedCourses({ showHeader = true, limit }: FeaturedCo
                       <Users className="h-3.5 w-3.5" />
                       {course.reviews} enrolled
                     </span>
-                    <span className="text-slate-700">·</span>
+                    <span className="text-muted">·</span>
                     <span>{course.duration}</span>
                   </div>
                 )}
 
-                <div className="mt-auto flex items-center justify-between border-t border-white/[0.06] pt-5">
+                <div className="mt-auto flex items-center justify-between border-t border-[var(--line)] pt-5">
                   <Link
                     href={`/courses/${course.slug}`}
                     className="group/link inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-all hover:gap-2.5"

@@ -135,11 +135,11 @@ export default function Hero() {
                 {slide.highlight}
               </span>
 
-              <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-white drop-shadow-lg sm:text-4xl lg:text-5xl">
+              <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
                 {slide.title}
               </h1>
 
-              <p className="mt-4 text-sm leading-relaxed text-gray-300 sm:text-base max-w-xl">
+              <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base max-w-xl">
                 {slide.subtitle}
               </p>
 
@@ -153,7 +153,7 @@ export default function Hero() {
                 </Link>
                 <Link
                   href={slide.ctaSecondaryHref}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20 hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--line-strong)] bg-[var(--wash)] px-6 py-3 text-sm font-semibold text-foreground backdrop-blur-sm transition-all hover:bg-[var(--surface-3)] hover:-translate-y-0.5"
                 >
                   <Play className="h-3.5 w-3.5" />
                   {slide.ctaSecondary}
@@ -167,13 +167,13 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5, duration: 0.5 }}
-            className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/10 pt-6"
+            className="mt-10 flex flex-wrap items-center gap-6 border-t border-[var(--line)] pt-6"
           >
             {trustStats.map((stat) => (
               <div key={stat.label} className="flex items-center gap-1.5">
                 {stat.star && <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />}
-                <span className="text-lg font-extrabold text-white">{stat.value}</span>
-                <span className="text-xs text-slate-400">{stat.label}</span>
+                <span className="text-lg font-extrabold text-foreground">{stat.value}</span>
+                <span className="text-xs text-muted">{stat.label}</span>
               </div>
             ))}
           </motion.div>
@@ -189,7 +189,7 @@ export default function Hero() {
                 key={index}
                 onClick={() => setCurrentSlide(index)}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  index === currentSlide ? 'w-6 bg-primary' : 'w-2 bg-white/30 hover:bg-white/60'
+                  index === currentSlide ? 'w-6 bg-primary' : 'w-2 bg-[var(--ink-muted)]/40 hover:bg-[var(--ink-muted)]'
                 }`}
                 aria-label={`Go to slide ${index + 1}`}
               />
@@ -198,14 +198,14 @@ export default function Hero() {
           <div className="flex gap-2">
             <button
               onClick={prevSlide}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white backdrop-blur-sm transition-colors hover:bg-white/10"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line-strong)] text-foreground backdrop-blur-sm transition-colors hover:bg-[var(--wash)]"
               aria-label="Previous slide"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
             <button
               onClick={nextSlide}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white backdrop-blur-sm transition-colors hover:bg-white/10"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line-strong)] text-foreground backdrop-blur-sm transition-colors hover:bg-[var(--wash)]"
               aria-label="Next slide"
             >
               <ChevronRight className="h-4 w-4" />

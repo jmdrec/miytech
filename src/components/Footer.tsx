@@ -60,7 +60,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-muted hover:text-primary hover:bg-primary/10 hover:-translate-y-0.5 transition-all"
+                  className="w-10 h-10 rounded-xl bg-[var(--wash)] flex items-center justify-center text-muted hover:text-primary hover:bg-primary/10 hover:-translate-y-0.5 transition-all"
                   aria-label={social.name}
                 >
                   <social.icon className="w-5 h-5" />

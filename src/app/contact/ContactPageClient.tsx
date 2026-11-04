@@ -219,7 +219,7 @@ export default function ContactPageClient() {
                       type="text"
                       value={formState.name}
                       onChange={handleChange}
-                      className={`w-full px-4 py-3 bg-white/5 border rounded-xl text-foreground text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
+                      className={`w-full px-4 py-3 bg-[var(--wash)] border rounded-xl text-foreground text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
                         errors.name ? 'border-red-500' : 'border-border/50'
                       }`}
                       placeholder="Your full name"
@@ -241,7 +241,7 @@ export default function ContactPageClient() {
                       type="tel"
                       value={formState.phone}
                       onChange={handleChange}
-                      className={`w-full px-4 py-3 bg-white/5 border rounded-xl text-foreground text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
+                      className={`w-full px-4 py-3 bg-[var(--wash)] border rounded-xl text-foreground text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
                         errors.phone ? 'border-red-500' : 'border-border/50'
                       }`}
                       placeholder="10-digit mobile number"
@@ -267,7 +267,7 @@ export default function ContactPageClient() {
                     type="email"
                     value={formState.email}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 bg-white/5 border rounded-xl text-foreground text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
+                    className={`w-full px-4 py-3 bg-[var(--wash)] border rounded-xl text-foreground text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
                       errors.email ? 'border-red-500' : 'border-border/50'
                     }`}
                     placeholder="your@email.com (optional)"
@@ -289,9 +289,9 @@ export default function ContactPageClient() {
                     name="course"
                     value={formState.course}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 bg-white/5 border rounded-xl text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
+                    className={`w-full px-4 py-3 bg-[var(--wash)] border rounded-xl text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
                       errors.course ? 'border-red-500' : 'border-border/50'
-                    } ${!formState.course ? 'text-gray-500' : ''}`}
+                    } ${!formState.course ? 'text-muted' : ''}`}
                   >
                     <option value="">Select a program</option>
                     {courseOptions.map((course) => (
@@ -320,7 +320,7 @@ export default function ContactPageClient() {
                     rows={4}
                     value={formState.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-white/5 border border-border/50 rounded-xl text-foreground text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none"
+                    className="w-full px-4 py-3 bg-[var(--wash)] border border-border/50 rounded-xl text-foreground text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none"
                     placeholder="Any specific questions or requirements..."
                   />
                 </div>

@@ -62,7 +62,7 @@ export default function Testimonials() {
                 <div className="card-premium rounded-[var(--radius-2xl)] p-8 text-center md:p-12">
                   <Quote className="mx-auto mb-6 h-10 w-10 text-primary/30" />
 
-                  <p className="mx-auto mb-7 max-w-2xl text-lg leading-relaxed text-slate-200 md:text-xl">
+                  <p className="mx-auto mb-7 max-w-2xl text-lg leading-relaxed text-foreground md:text-xl">
                     &ldquo;{t.content}&rdquo;
                   </p>
 
@@ -83,7 +83,7 @@ export default function Testimonials() {
                       href={t.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-1.5 text-xs text-blue-400 transition-colors hover:text-blue-300"
+                      className="mt-2 inline-flex items-center gap-1.5 text-xs text-primary transition-colors hover:opacity-80"
                     >
                       <Linkedin className="h-3.5 w-3.5" />
                       LinkedIn Profile
@@ -114,7 +114,7 @@ export default function Testimonials() {
                     setCurrent(index);
                   }}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
-                    index === current ? 'w-8 bg-primary' : 'w-2 bg-white/20 hover:bg-white/40'
+                    index === current ? 'w-8 bg-primary' : 'w-2 bg-[var(--ink-muted)]/35 hover:bg-[var(--ink-muted)]/60'
                   }`}
                   aria-label={`Go to testimonial ${index + 1}`}
                 />

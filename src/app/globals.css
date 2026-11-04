@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #0a1120;
-  --color-foreground: #f1f5f9;
+  --color-background: var(--surface-0);
+  --color-foreground: var(--ink);
   --color-primary: #2f80ed;
   --color-primary-dark: #1f6fe0;
   --color-secondary: #38bdf8;
   --color-accent: #22d3ee;
-  --color-card: #0f1e35;
-  --color-card-hover: #1e293b;
-  --color-border: #1e293b;
-  --color-muted: #94a3b8;
+  --color-card: var(--surface-2);
+  --color-card-hover: var(--surface-3);
+  --color-border: var(--line-strong);
+  --color-muted: var(--ink-muted);
 
   --font-sans: var(--font-poppins), var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Code", monospace;
@@ -31,13 +31,23 @@
 /* ============================================================
    miytech design system tokens
    ============================================================ */
-:root {
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
   /* Layered dark surfaces (single coherent navy scale) */
   --surface-0: #0a1120; /* page background */
   --surface-1: #0d1728; /* alternating / elevated section */
   --surface-2: #101d33; /* card */
   --surface-3: #16233d; /* card hover / raised */
   --surface-tint: #0b1a30; /* subtle blue-tint section */
+
+  --ink: #f1f5f9;
+  --ink-muted: #94a3b8;
+  --ink-soft: #cbd5e1;
+  --wash: rgba(255, 255, 255, 0.06);
+  --glass-bg: rgba(15, 23, 42, 0.6);
+  --glass-strong-bg: rgba(15, 23, 42, 0.85);
 
   /* Hairline borders */
   --line: rgba(255, 255, 255, 0.07);
@@ -68,6 +78,34 @@
   --dur-fast: 0.18s;
   --dur: 0.28s;
   --dur-slow: 0.5s;
+}
+
+/* Light theme: same layout and blue, with the clean light surfaces */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --surface-0: #f5f7fb;
+  --surface-1: #eef2f7;
+  --surface-2: #ffffff;
+  --surface-3: #e7eef8;
+  --surface-tint: #f0f5fc;
+
+  --ink: #0f172a;
+  --ink-muted: #64748b;
+  --ink-soft: #334155;
+  --wash: rgba(15, 23, 42, 0.05);
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-strong-bg: rgba(255, 255, 255, 0.94);
+
+  --line: rgba(15, 23, 42, 0.08);
+  --line-strong: rgba(15, 23, 42, 0.14);
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 20px 48px -20px rgba(15, 23, 42, 0.16);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -18px rgba(15, 23, 42, 0.12);
+  --shadow-card-hover: 0 18px 40px -16px rgba(15, 23, 42, 0.18);
 }
 
 @layer base {
@@ -107,8 +145,8 @@
   }
 
   ::-moz-selection {
-    background: rgba(56, 189, 248, 0.3);
-    color: #f1f5f9;
+    background: rgba(47, 128, 237, 0.28);
+    color: var(--ink);
   }
 }
 
@@ -271,14 +309,14 @@
   }
 
   .btn-secondary {
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--color-foreground);
+    background: var(--wash);
+    color: var(--ink);
     border: 1px solid var(--line-strong);
     backdrop-filter: blur(8px);
   }
   .btn-secondary:hover {
     transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.09);
+    background: var(--surface-3);
     border-color: rgba(56, 189, 248, 0.4);
   }
   .btn-secondary:active {
@@ -290,8 +328,8 @@
     color: var(--color-muted);
   }
   .btn-ghost:hover {
-    color: var(--color-foreground);
-    background: rgba(255, 255, 255, 0.05);
+    color: var(--ink);
+    background: var(--wash);
   }
 
   /* ============================================================
@@ -369,15 +407,15 @@
   }
 
   .glass {
-    background: rgba(15, 23, 42, 0.6);
+    background: var(--glass-bg);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--line-strong);
   }
 
   .glass-strong {
-    background: rgba(15, 23, 42, 0.85);
+    background: var(--glass-strong-bg);
     backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--line-strong);
   }
 
   .glow-blue {
@@ -456,8 +494,8 @@
 }
 
 ::selection {
-  background: rgba(56, 189, 248, 0.3);
-  color: #f1f5f9;
+  background: rgba(47, 128, 237, 0.28);
+  color: var(--ink);
 }
 
 /* Respect users who prefer reduced motion */

@@ -122,7 +122,7 @@ export default function ChatBot() {
                     className={`max-w-[80%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${
                       m.from === 'user'
                         ? 'bg-gradient-primary text-white rounded-br-sm'
-                        : 'bg-white/5 text-gray-200 border border-border/50 rounded-bl-sm'
+                        : 'bg-[var(--wash)] text-foreground border border-border/50 rounded-bl-sm'
                     }`}
                   >
                     {m.text}
@@ -157,7 +157,7 @@ export default function ChatBot() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Type your message..."
-                className="flex-1 bg-white/5 border border-border/60 rounded-xl px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted focus:outline-none focus:border-primary/60"
+                className="flex-1 bg-[var(--wash)] border border-border/60 rounded-xl px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted focus:outline-none focus:border-primary/60"
               />
               <button
                 type="submit"

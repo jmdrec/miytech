@@ -33,7 +33,7 @@ export default function HiringPartners() {
               key={`${partner}-${index}`}
               className="mx-4 flex min-w-[190px] flex-shrink-0 items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--surface-1)] px-8 py-5 grayscale transition-all duration-300 hover:border-[rgba(56,189,248,0.3)] hover:grayscale-0"
             >
-              <span className="whitespace-nowrap text-sm font-semibold text-slate-300">
+              <span className="whitespace-nowrap text-sm font-semibold text-muted">
                 {partner}
               </span>
             </div>
