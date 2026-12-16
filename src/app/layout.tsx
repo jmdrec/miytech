@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Poppins } from "next/font/google";
 import "./globals.css";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
-import ChatBot from "@/components/ChatBot";
-import CursorEffect from "@/components/CursorEffect";
-import ScrollExperience from "@/components/ScrollExperience";
 import { instituteInfo } from "@/lib/data/institute";
 
 const geistSans = Geist({
@@ -222,12 +217,7 @@ export default function RootLayout({
       >
         <LocalBusinessJsonLd />
         <CourseJsonLd />
-        <CursorEffect />
-        <ScrollExperience />
-        <Navigation />
-        <main>{children}</main>
-        <Footer />
-        <ChatBot />
+        {children}
       </body>
     </html>
   );

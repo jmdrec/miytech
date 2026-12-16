@@ -58,3 +58,34 @@ Submit the form at http://localhost:3000/contact and check the **info@miytech.in
 - **Inbox:** info@miytech.in  
 - **GoDaddy webmail:** https://email.godaddy.com  
 - **Microsoft 365 webmail:** https://outlook.office.com
+
+---
+
+# Student registration (Mailchimp)
+
+The standalone `/register` form posts to `/api/register` and adds contacts to a Mailchimp audience with **transactional** status (not a marketing subscribe). Merge fields used: `FNAME`, `WHATSAPP`, `PRIVACY`, `WTCONSENT`.
+
+## One-time setup (Vercel + Mailchimp)
+
+1. In Mailchimp → **Audience** → create or pick the audience for student registrations.
+2. Add audience merge fields if missing: `FNAME`, `WHATSAPP`, `PRIVACY`, `WTCONSENT` (text).
+3. Create an API key (Mailchimp → Account → Extras → API keys). Note the **server prefix** in the key (e.g. `us21` from `xxxx-us21`).
+4. In **Vercel** → project → **Settings → Environment Variables**, add:
+
+| Variable | Value |
+|---|---|
+| `MAILCHIMP_API_KEY` | your Mailchimp API key |
+| `MAILCHIMP_AUDIENCE_ID` | audience / list ID |
+| `MAILCHIMP_SERVER_PREFIX` | e.g. `us21` |
+
+5. **Redeploy** after saving variables.
+
+## Local testing
+
+Add the three Mailchimp vars to `.env.local` (see `.env.example`), run `npm run dev`, open http://localhost:3000/register.
+
+## Troubleshooting
+
+- **500 “Registration service is not configured.”** — Mailchimp env vars missing; add them and redeploy.
+- **409 already registered** — email already exists in that audience.
+- **502 from API** — check merge field names, API key, audience ID, and server prefix.
